@@ -62,3 +62,10 @@ html[lang="ru"] .nav .nav-docs{color:#a3c9ee!important}
 .yt-lite-text span{color:var(--muted,#a2aaa6)}
 .yt-lite-text em{font-style:normal;color:var(--gold,#d9bc78);font-weight:bold}
 .yt-lite-text small{color:var(--muted,#a2aaa6);font-size:13px}
+
+/* learn card (DE/ES/JA/ZH) */
+.learn-lite{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between;border:1px solid var(--line,#2c3430);border-radius:16px;padding:26px}
+.learn-lite>div:first-child{display:flex;flex-direction:column;gap:8px;max-width:620px}
+.learn-lite b{font-size:clamp(20px,2.2vw,28px);line-height:1.25}
+.learn-lite span{color:var(--muted,#a2aaa6)}
+.learn-links{display:flex;flex-wrap:wrap;gap:10px}
