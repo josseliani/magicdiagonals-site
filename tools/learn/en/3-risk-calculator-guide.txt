@@ -19,11 +19,11 @@ Our free [risk calculator](/risk-calculator/?lang=en) answers one question: **wh
 - **Entry price** and **Stop price** — from your chart.
 - **Today's result, USD** and **Daily limit, %** — optional, for the daily loss check (see below).
 
-At the top you choose the market: **EURUSD**, **Gold** or **NASDAQ**. These presets hold typical contract settings. Under **Edit** you can change the contract size, lot step, minimum lot and the conversion to USD — take them from your broker's [MT5 symbol specification](mt5-symbol-specification.html).
+At the top you choose the market: **EURUSD**, **Gold** or **NASDAQ**. These presets hold typical contract settings. Under **Edit** you can change the contract size, lot step, minimum lot and the rate field "USD per profit currency unit" — take them from your broker's [MT5 symbol specification](mt5-symbol-specification.html).
 
 ## How the lot is calculated
 
-Risk in money = distance from entry to stop × contract size × lots × conversion to USD.
+Risk in money = distance from entry to stop × contract size × lots. If the profit currency is not the US dollar, the result is converted to dollars with the rate field.
 
 The calculator turns this around: it takes the money you are ready to risk and finds the lot, rounded down to your broker's lot step.
 
@@ -42,6 +42,16 @@ Same $100 risk. Entry 20,000, stop 19,950: 50 points. Contract 1, so 1 lot loses
 Same $100 risk. Entry 1.0800, stop 1.0750: 50 pips (0.0050). Contract 100,000, so 1 lot loses $500 at the stop. Lot = **0.20**.
 
 Three very different lots — and exactly the same risk. This is the whole point: the lot follows the stop, not your mood.
+
+## When the instrument is not in dollars: DAX and CADJPY
+
+For gold, NASDAQ and EURUSD the rate field is always **1** — nothing to change. But some instruments count profit in another currency.
+
+**DAX (profit in euro).** Same $100 risk. Entry 24,000, stop 23,960: 40 points. Contract 1, so 1 lot loses €40 at the stop. With EURUSD at 1.10 that is $44. Enter **1.10** in the rate field and the calculator shows **2.27** lots.
+
+**CADJPY (profit in yen).** $100 risk. Entry 110.00, stop 109.80: 0.20. Contract 100,000, so 1 lot loses 20,000 yen at the stop. At 150 yen per dollar that is about $134. Enter **0.0067** in the rate field (what 1 yen is worth in dollars) and the calculator shows **0.74** lots.
+
+Where to find the profit currency and the contract size: see the [MT5 specification article](mt5-symbol-specification.html).
 
 ## The daily limit (for prop accounts)
 

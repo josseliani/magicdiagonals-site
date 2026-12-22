@@ -44,9 +44,9 @@ footer div{display:flex;gap:18px;flex-wrap:wrap}
 <figure><a href="/learn/img/calculator.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/calculator.jpg" alt="Chart screenshot"></a></figure>
 <h2>What you enter</h2>
 <ul><li><strong>Balance, USD</strong> — your account balance.</li><li><strong>Risk per trade, %</strong> — how much of the balance you accept to lose if the stop is hit. Many traders use 0.5–1%.</li><li><strong>Entry price</strong> and <strong>Stop price</strong> — from your chart.</li><li><strong>Today&#x27;s result, USD</strong> and <strong>Daily limit, %</strong> — optional, for the daily loss check (see below).</li></ul>
-<p>At the top you choose the market: <strong>EURUSD</strong>, <strong>Gold</strong> or <strong>NASDAQ</strong>. These presets hold typical contract settings. Under <strong>Edit</strong> you can change the contract size, lot step, minimum lot and the conversion to USD — take them from your broker&#x27;s <a href="mt5-symbol-specification.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">MT5 symbol specification</a>.</p>
+<p>At the top you choose the market: <strong>EURUSD</strong>, <strong>Gold</strong> or <strong>NASDAQ</strong>. These presets hold typical contract settings. Under <strong>Edit</strong> you can change the contract size, lot step, minimum lot and the rate field &quot;USD per profit currency unit&quot; — take them from your broker&#x27;s <a href="mt5-symbol-specification.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">MT5 symbol specification</a>.</p>
 <h2>How the lot is calculated</h2>
-<p>Risk in money = distance from entry to stop × contract size × lots × conversion to USD.</p>
+<p>Risk in money = distance from entry to stop × contract size × lots. If the profit currency is not the US dollar, the result is converted to dollars with the rate field.</p>
 <p>The calculator turns this around: it takes the money you are ready to risk and finds the lot, rounded down to your broker&#x27;s lot step.</p>
 <h2>Example 1: gold</h2>
 <p>Balance $10,000, risk 1% = <strong>$100</strong>. Entry 2,700, stop 2,690: the distance is $10.</p>
@@ -56,6 +56,11 @@ footer div{display:flex;gap:18px;flex-wrap:wrap}
 <h2>Example 3: EURUSD</h2>
 <p>Same $100 risk. Entry 1.0800, stop 1.0750: 50 pips (0.0050). Contract 100,000, so 1 lot loses $500 at the stop. Lot = <strong>0.20</strong>.</p>
 <p>Three very different lots — and exactly the same risk. This is the whole point: the lot follows the stop, not your mood.</p>
+<h2>When the instrument is not in dollars: DAX and CADJPY</h2>
+<p>For gold, NASDAQ and EURUSD the rate field is always <strong>1</strong> — nothing to change. But some instruments count profit in another currency.</p>
+<p><strong>DAX (profit in euro).</strong> Same $100 risk. Entry 24,000, stop 23,960: 40 points. Contract 1, so 1 lot loses €40 at the stop. With EURUSD at 1.10 that is $44. Enter <strong>1.10</strong> in the rate field and the calculator shows <strong>2.27</strong> lots.</p>
+<p><strong>CADJPY (profit in yen).</strong> $100 risk. Entry 110.00, stop 109.80: 0.20. Contract 100,000, so 1 lot loses 20,000 yen at the stop. At 150 yen per dollar that is about $134. Enter <strong>0.0067</strong> in the rate field (what 1 yen is worth in dollars) and the calculator shows <strong>0.74</strong> lots.</p>
+<p>Where to find the profit currency and the contract size: see the <a href="mt5-symbol-specification.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">MT5 specification article</a>.</p>
 <h2>The daily limit (for prop accounts)</h2>
 <p>Prop firms usually have a daily loss rule, for example 5% of the balance. The calculator checks every new trade against it.</p>
 <p>Example: balance $10,000, daily limit 5% = $500. Today you are already at −$200. Available before the trade: $300. The new trade risks $100, so $200 remains after it, and 60% of the daily limit would be used.</p>

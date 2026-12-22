@@ -29,32 +29,42 @@ The window shows everything about the instrument: contract size, currencies, min
 
 **Digits** also helps: it shows how many decimals the price has, so you enter entry and stop correctly.
 
+## The rate field in the calculator: what to enter
+
+The calculator has a field **"USD per profit currency unit"**. It exists because the broker counts profit and loss in the instrument's profit currency. If that is not US dollars, the calculator needs to know how many dollars one unit of that currency is worth.
+
+- **Profit currency USD** (gold, NASDAQ, EURUSD, GBPUSD and similar): enter **1**. That's the default — nothing to change.
+- **Profit currency EUR** (for example DAX): enter how many dollars 1 euro is worth, i.e. the EURUSD rate. For example **1.10**.
+- **Profit currency JPY** (CADJPY, EURJPY, GBPJPY and similar): enter how many dollars 1 yen is worth. If $1 = 150 yen, then 1 yen ≈ **0.0067** dollars.
+
+For most traders on gold, NASDAQ and EURUSD this field is always 1.
+
 ## Gold (XAUUSD)
 @img /learn/img/spec-xauusd.jpg
 
-Contract size **100 XAU** (100 ounces), profit currency **USD**. A move of $1 in the gold price changes the result of 1 lot by $100. Minimum lot 0.01, step 0.01. In the calculator: contract 100, conversion factor 1.
+Contract size **100 XAU** (100 ounces), profit currency **USD**. A move of $1 in the gold price changes the result of 1 lot by $100. Minimum lot 0.01, step 0.01. In the calculator: contract **100**, rate field **1**.
 
 ## NASDAQ 100 (US Tech 100 CFD)
 @img /learn/img/spec-ustech.jpg
 
-Contract size **1**, profit currency **USD**. One point of the index = $1 per lot. In the calculator: contract 1, factor 1.
+Contract size **1**, profit currency **USD**. One point of the index = $1 per lot. In the calculator: contract **1**, rate field **1**.
 
 Note: here the broker shows Tick size 0.0 and Tick value 0. That happens with some CFDs. Our calculator doesn't need these fields — it uses the contract size.
 
 ## DAX 40 (DE 40 CFD)
 @img /learn/img/spec-de40.jpg
 
-Contract size **1**, but profit currency **EUR**. One point = €1 per lot, not $1. If your account is in USD, the calculator needs the conversion factor: the current EURUSD rate (for example, 1.10 means €1 = $1.10).
+Contract size **1**, but profit currency **EUR**. One point = €1 per lot, not $1. The calculator needs to know how many dollars 1 euro is worth. Check the current EURUSD rate: if it is 1.10, then €1 = $1.10. In the calculator: contract **1**, rate field **1.10** (use today's rate).
 
 ## EURUSD
 @img /learn/img/spec-eurusd.jpg
 
-Contract size **100 000 EUR**, profit currency **USD**. A move of 0.0001 (one pip) = $10 per lot. In the calculator: contract 100000, factor 1.
+Contract size **100 000 EUR**, profit currency **USD**. A move of 0.0001 (one pip) = $10 per lot. In the calculator: contract **100000**, rate field **1**.
 
 ## CADJPY
 @img /learn/img/spec-cadjpy.jpg
 
-Contract size **100 000 CAD**, profit currency **JPY**. Profit is counted in yen, so for a USD account the factor is 1 ÷ USDJPY. With USDJPY at 150, the factor is 1 ÷ 150 ≈ 0.00667.
+Contract size **100 000 CAD**, profit currency **JPY**. Profit and loss are counted in yen here. The calculator needs to know how many dollars 1 yen is worth. Check USDJPY: if $1 = 150 yen, then 1 yen is about 0.0067 dollars (less than a cent). In the calculator: contract **100000**, rate field **0.0067**.
 
 ## Why it matters
 

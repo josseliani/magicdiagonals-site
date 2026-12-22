@@ -48,22 +48,26 @@ footer div{display:flex;gap:18px;flex-wrap:wrap}
 <h2>The four fields the calculator needs</h2>
 <ul><li><strong>Contract size</strong> — how many units one lot contains. This is the most important field.</li><li><strong>Profit currency</strong> — the currency in which profit and loss are counted.</li><li><strong>Minimal volume</strong> — the smallest lot you can open.</li><li><strong>Volume step</strong> — how the lot can be increased (0.01 means 0.01, 0.02, 0.03…).</li></ul>
 <p><strong>Digits</strong> also helps: it shows how many decimals the price has, so you enter entry and stop correctly.</p>
+<h2>The rate field in the calculator: what to enter</h2>
+<p>The calculator has a field <strong>&quot;USD per profit currency unit&quot;</strong>. It exists because the broker counts profit and loss in the instrument&#x27;s profit currency. If that is not US dollars, the calculator needs to know how many dollars one unit of that currency is worth.</p>
+<ul><li><strong>Profit currency USD</strong> (gold, NASDAQ, EURUSD, GBPUSD and similar): enter <strong>1</strong>. That&#x27;s the default — nothing to change.</li><li><strong>Profit currency EUR</strong> (for example DAX): enter how many dollars 1 euro is worth, i.e. the EURUSD rate. For example <strong>1.10</strong>.</li><li><strong>Profit currency JPY</strong> (CADJPY, EURJPY, GBPJPY and similar): enter how many dollars 1 yen is worth. If $1 = 150 yen, then 1 yen ≈ <strong>0.0067</strong> dollars.</li></ul>
+<p>For most traders on gold, NASDAQ and EURUSD this field is always 1.</p>
 <h2>Gold (XAUUSD)</h2>
 <figure><a href="/learn/img/spec-xauusd.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-xauusd.jpg" alt="Chart screenshot"></a></figure>
-<p>Contract size <strong>100 XAU</strong> (100 ounces), profit currency <strong>USD</strong>. A move of $1 in the gold price changes the result of 1 lot by $100. Minimum lot 0.01, step 0.01. In the calculator: contract 100, conversion factor 1.</p>
+<p>Contract size <strong>100 XAU</strong> (100 ounces), profit currency <strong>USD</strong>. A move of $1 in the gold price changes the result of 1 lot by $100. Minimum lot 0.01, step 0.01. In the calculator: contract <strong>100</strong>, rate field <strong>1</strong>.</p>
 <h2>NASDAQ 100 (US Tech 100 CFD)</h2>
 <figure><a href="/learn/img/spec-ustech.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-ustech.jpg" alt="Chart screenshot"></a></figure>
-<p>Contract size <strong>1</strong>, profit currency <strong>USD</strong>. One point of the index = $1 per lot. In the calculator: contract 1, factor 1.</p>
+<p>Contract size <strong>1</strong>, profit currency <strong>USD</strong>. One point of the index = $1 per lot. In the calculator: contract <strong>1</strong>, rate field <strong>1</strong>.</p>
 <p>Note: here the broker shows Tick size 0.0 and Tick value 0. That happens with some CFDs. Our calculator doesn&#x27;t need these fields — it uses the contract size.</p>
 <h2>DAX 40 (DE 40 CFD)</h2>
 <figure><a href="/learn/img/spec-de40.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-de40.jpg" alt="Chart screenshot"></a></figure>
-<p>Contract size <strong>1</strong>, but profit currency <strong>EUR</strong>. One point = €1 per lot, not $1. If your account is in USD, the calculator needs the conversion factor: the current EURUSD rate (for example, 1.10 means €1 = $1.10).</p>
+<p>Contract size <strong>1</strong>, but profit currency <strong>EUR</strong>. One point = €1 per lot, not $1. The calculator needs to know how many dollars 1 euro is worth. Check the current EURUSD rate: if it is 1.10, then €1 = $1.10. In the calculator: contract <strong>1</strong>, rate field <strong>1.10</strong> (use today&#x27;s rate).</p>
 <h2>EURUSD</h2>
 <figure><a href="/learn/img/spec-eurusd.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-eurusd.jpg" alt="Chart screenshot"></a></figure>
-<p>Contract size <strong>100 000 EUR</strong>, profit currency <strong>USD</strong>. A move of 0.0001 (one pip) = $10 per lot. In the calculator: contract 100000, factor 1.</p>
+<p>Contract size <strong>100 000 EUR</strong>, profit currency <strong>USD</strong>. A move of 0.0001 (one pip) = $10 per lot. In the calculator: contract <strong>100000</strong>, rate field <strong>1</strong>.</p>
 <h2>CADJPY</h2>
 <figure><a href="/learn/img/spec-cadjpy.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-cadjpy.jpg" alt="Chart screenshot"></a></figure>
-<p>Contract size <strong>100 000 CAD</strong>, profit currency <strong>JPY</strong>. Profit is counted in yen, so for a USD account the factor is 1 ÷ USDJPY. With USDJPY at 150, the factor is 1 ÷ 150 ≈ 0.00667.</p>
+<p>Contract size <strong>100 000 CAD</strong>, profit currency <strong>JPY</strong>. Profit and loss are counted in yen here. The calculator needs to know how many dollars 1 yen is worth. Check USDJPY: if $1 = 150 yen, then 1 yen is about 0.0067 dollars (less than a cent). In the calculator: contract <strong>100000</strong>, rate field <strong>0.0067</strong>.</p>
 <h2>Why it matters</h2>
 <p>Contract sizes differ between brokers and account types. An index can have a contract of 1 at one broker and 10 at another. If you enter the wrong contract size, the calculator will show a lot that is ten times too big or too small.</p>
 <p>So the rule is simple: before you use any position-size calculator, open the specification of your own symbol at your own broker and check the contract size and the profit currency.</p>
