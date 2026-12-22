@@ -69,3 +69,4 @@ html[lang="ru"] .nav .nav-docs{color:#a3c9ee!important}
 .learn-lite b{font-size:clamp(20px,2.2vw,28px);line-height:1.25}
 .learn-lite span{color:var(--muted,#a2aaa6)}
 .learn-links{display:flex;flex-wrap:wrap;gap:10px}
+.learn-links a{display:inline-flex;align-items:center;padding:11px 19px;border:1px solid var(--gold,#d9bc78);font-size:14px;white-space:nowrap}.learn-links .outline{border-color:#657060}
