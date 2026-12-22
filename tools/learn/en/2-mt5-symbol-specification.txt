@@ -16,7 +16,7 @@ All of this is in one window in MetaTrader 5: the symbol **Specification**.
 - Right-click the symbol you trade.
 - Choose **Specification**.
 
-@img /learn/img/mt5-menu-specification.jpg
+@img /learn/img/mt5-menu-specification.jpg | small
 
 The window shows everything about the instrument: contract size, currencies, minimum lot, swaps, commission and trading hours.
 
