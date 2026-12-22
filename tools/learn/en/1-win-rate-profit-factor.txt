@@ -2,7 +2,7 @@ title: Win rate vs Profit Factor: why 40% winners can make money and 80% can los
 slug: win-rate-profit-factor
 order: 1
 tag: Statistics
-thumb: /assets/stats-new.jpg
+thumb: /learn/img/rcc-stats.jpg
 summary: Win rate counts how often you win. Profit Factor shows whether the wins pay for the losses. How to read both together, with simple examples in R.
 date: 2026-12-22
 ---
@@ -49,6 +49,40 @@ For every risk/reward ratio there is a minimum win rate below which you lose mon
 - 1:3 targets — more than 25%
 
 The formula: breakeven win rate = 1 ÷ (1 + reward/risk). This is why a strategy with 1:1 targets needs a high win rate, while a strategy with 1:3 targets can live with fewer winners.
+
+## On a real chart: RCC Pro
+
+@img /learn/img/rcc-chart.jpg
+
+This is RCC Pro on gold, 5-minute chart, with the statistics table in the top right corner.
+
+@img /learn/img/rcc-stats.jpg | small
+
+The top line: **43 trades, 34 wins and 9 losses, win rate 79.1%, Net R +14.49, PF 3.08.** High win rate and high Profit Factor together — a strong combination.
+
+Now look at the Management rows. The same 43 signals, managed in different ways:
+
+- **Balanced:** win rate 79.1%, Net R +14.49.
+- **Runner:** win rate only 67.4%, but Net R +18.22.
+
+Runner loses more often, because it gives the trade room to run — and it earns more in total, because the winners are bigger. This is exactly the win rate vs Profit Factor trade-off: neither row is "wrong", you choose the style that fits you.
+
+And one more row: **No FVG** shows a win rate of 85.7% — but on only 14 trades. Too few to rely on.
+
+## On a real chart: RSI Retest Pro
+
+@img /learn/img/rsi-stats-11.jpg | small
+
+RSI Retest Pro shows how often price reached each target. Here, gold 1-minute, 11 signals:
+
+- 1R reached in 64% of signals, PF 1.75;
+- 3R reached in 55% of signals, PF 4.5.
+
+The bigger target is reached less often — and still gives the higher Profit Factor, because each win is three times larger.
+
+@img /learn/img/rsi-stats-8.jpg | small
+
+The same preset on a shorter period, only 8 signals: PF jumps from 0.67 to 1.67 between neighbouring targets. With so few trades, one signal changes everything. This is why the number of trades matters as much as the numbers themselves.
 
 ## How to read the statistics of an indicator
 
