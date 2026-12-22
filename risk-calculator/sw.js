@@ -1,4 +1,4 @@
-const CACHE='md-risk-calc-v6';
+const CACHE='md-risk-calc-v7';
 const CORE=['./','./index.html','./style.css','./app.js','./calc-links.js','./icon.svg','./icon-blue.svg','./icon-apple.png','./icon-192.png','./icon-512.png','./icon-blue-192.png','./icon-blue-512.png','./manifest-en.webmanifest','./manifest-ru.webmanifest','./manifest-de.webmanifest','./manifest-es.webmanifest','./manifest-ja.webmanifest','./manifest-zh.webmanifest'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('md-risk-calc-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
