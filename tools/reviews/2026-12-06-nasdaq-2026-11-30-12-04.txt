@@ -1,0 +1,97 @@
+title: NASDAQ Pre-Market Range Sweep — Weekly Review, November 30 – December 4, 2026
+slug: nasdaq-2026-11-30-12-04
+dates: November 30 – December 4, 2026
+date: 2026-12-06
+result: +3.6R
+tv: https://www.tradingview.com/chart/NAS100USD/6ahrG55r-NASDAQ-PRE-MARKET-RANGE-SWEEP-INDICATOR-NOV30-DEC4-2026/
+cover: https://s3.tradingview.com/6/6ahrG55r_big.png
+summary: The most difficult week since the reviews started: five stop-losses, three of them on Monday — and still positive, thanks to one 1:5 re-entry on Thursday.
+---
+This was the most difficult week since we started these reviews.
+
+Five stop-losses, three of them on Monday alone. And still, the week finished positive — mostly thanks to one re-entry on Thursday that delivered 1:5. This is exactly the kind of week worth reviewing honestly.
+
+## The week in numbers
+
+- **9** counted signals
+- **4** targets reached
+- **5** stop-losses
+
+**Weekly result: +3.6R.** Monday: −3R. Tuesday: +1.6R. Wednesday: +1R. Thursday: +4R. Friday: 0R.
+
+> This educational review evaluates historical indicator signals using their illustrated entries, stop-losses and targets. The R results represent theoretical setup outcomes, not personal trading profits or a record of executed trades.
+
+### Monday, November 30 — three SELL signals, three stop-losses
+@img https://s3.tradingview.com/snapshots/m/MywoWxEO.png
+
+Monday gave three signals, and none of them reached 1R. Price moved in the right direction, about 0.8R at best, and then turned back.
+
+The last signal looked good, but a short spike still touched the stop. Based on the structure of the day, there was no better place for the stop. So, honestly: three losses.
+
+- SELL → −1R
+- SELL → −1R
+- SELL → −1R
+
+**Monday total: −3R**
+
+### Tuesday, December 1 — one clean BUY, 1:1.6
+@img https://s3.tradingview.com/snapshots/e/euIfv6pO.png
+
+After the sweep below the range, the indicator confirmed a BUY around 27,183. The distance to the opposite range boundary near 27,309 was about 1.6 times the stop. Price returned there cleanly.
+
+The market moved even further afterwards, but we count the move to the opposite boundary.
+
+- BUY → +1.6R
+
+**Tuesday total: +1.6R**
+
+### Wednesday, December 2 — one BUY, 1:1
+@img https://s3.tradingview.com/snapshots/b/bjPOwBLl.png
+
+A clean signal for a return into the range. The BUY around 27,371 reached its 1:1 target near 27,488. No questions here.
+
+- BUY → +1R
+
+**Wednesday total: +1R**
+
+### Thursday, December 3 — SELL stop, then a 1:5 re-entry
+@img https://s3.tradingview.com/snapshots/x/XcsztIY7.png
+
+The first SELL appeared in a noisy area, and a short spike touched the stop again. One option is to add a small buffer to the stop-loss. But it may be simpler — and more honest for the statistics — to re-enter on the next signal and count both trades.
+
+The second SELL appeared around 27,673. Price was far from the range, about a full range width away. In this situation, we try to hold the trade until price returns to the range boundary.
+
+Price did return. It even moved inside the range and later swept the opposite side. But we close the trade on the first touch of the range boundary, on the retest near 27,245. With a compact stop, this re-entry delivered about 1:5.
+
+- First SELL → −1R
+- Second SELL → +5R
+
+**Thursday total: +4R**
+
+### Friday, December 4 — BUY stop, then BUY target
+@img https://s3.tradingview.com/snapshots/l/LRC4y2s1.png
+
+Friday gave two BUY signals for a return into the range. The first BUY hit its stop-loss as price dropped deeper below the range. The second BUY appeared around 27,044 and reached its 1:1 target near 27,125.
+
+- First BUY → −1R
+- Second BUY → +1R
+
+**Friday total: 0R**
+
+## What is this review really about?
+
+Not about perfect signals. The indicator doesn't give them, and no indicator does. It's about what happens when you follow one system consistently:
+
+- the same setups: return into the range or Expansion at the US open;
+- a stop on every trade, and every loss is exactly 1R;
+- a clear exit: at least 1R, or the touch of the range boundary.
+
+With these rules, the market becomes weaker against the system. Five stop-losses this week — and still +3.6R, because one trade at 1:5 covered most of them.
+
+Not every week gives +7R or +9R. Some give +1R or close to zero. That is normal. What matters is no blown account and no losing week: since we started these reviews several months ago, there hasn't been one so far. That is an observation about past weeks, not a promise about future ones.
+
+Reviews like this are here to build confidence: how to work with the indicator, how to take a stop-loss calmly, and how to keep going after a weak week.
+
+## Important notes
+
+The weekly +3.6R result includes only counted setups and their outcomes. Historical indicator performance does not guarantee future results. Actual execution, spreads, slippage and position management can produce different outcomes.

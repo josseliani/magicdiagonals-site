@@ -1,0 +1,94 @@
+title: NASDAQ Pre-Market Range Sweep — Weekly Review, November 23–27, 2026
+slug: nasdaq-2026-11-23-27
+dates: November 23–27, 2026
+date: 2026-11-28
+result: +3.8R
+tv: https://www.tradingview.com/chart/NAS100USD/60NAsHDy-NASDAQ-PRE-MARKET-RANGE-SWEEP-INDICATOR-NOVEMBER-23-27-2026/
+cover: https://s3.tradingview.com/6/60NAsHDy_big.png
+summary: Two stop-losses, one signal not counted and a slow Expansion target — and still a positive week, thanks to one clean 1:2.8 BUY on Friday.
+---
+Not every week is a strong one. This week brought two stop-losses, one signal we didn't count, and a slow Expansion target that took until the next day.
+
+And still, the week finished in profit — thanks to one clean 1:2.8 BUY on Friday.
+
+## The week in numbers
+
+- **6** counted signals
+- **4** targets reached
+- **2** stop-losses
+- **1** signal not counted (less than 1R to the opposite range boundary)
+
+**Weekly result: +3.8R.** Monday: −1R. Tuesday: +2R. Wednesday: +1R. Thursday: −1R. Friday: +2.8R.
+
+> This educational review evaluates historical indicator signals using their illustrated entries, stop-losses and targets. The R results represent theoretical setup outcomes, not personal trading profits or a record of executed trades. Multiple Expansion signals appearing within the same setup zone are counted as one opportunity.
+
+### Monday, November 23 — one SELL, stop-loss
+@img https://s3.tradingview.com/snapshots/6/6AT1Rsg7.png
+
+The US session opened with a strong gap up above the pre-market range.
+
+The indicator gave one signal — a SELL for a return into the range. But the buyers stayed in control, price kept rising, and the setup hit its stop-loss. It was the only signal of the day.
+
+- SELL → −1R
+
+**Monday total: −1R**
+
+### Tuesday, November 24 — Range SELL, then Expansion SELL
+@img https://s3.tradingview.com/snapshots/a/a08tYRzP.png
+
+After the sweep above the range, the indicator confirmed a SELL for a return toward the lower boundary. It reached its 1:1 target.
+
+Then the market broke out below the range, and Expansion SELL signals appeared. We count them as one setup.
+
+This one needed patience. The 1:1 target was reached only the next day. Along the way, there was room to manage the trade: move the stop to breakeven, close part of the position, and let the rest run.
+
+- Range SELL → +1R
+- Expansion SELL → +1R
+
+**Tuesday total: +2R**
+
+### Wednesday, November 25 — one BUY not counted, then Expansion BUY
+@img https://s3.tradingview.com/snapshots/x/X4tBOjuC.png
+
+The first BUY signal returned to the upper boundary of the range. But the distance to that boundary was too small compared with the stop — less than 1R. As in previous weeks, we don't count setups with such a weak risk-to-reward ratio, even when they reach the target.
+
+Later, price broke out above the range and the indicator gave an Expansion BUY. It reached its 1:1 target.
+
+- First BUY → not counted
+- Expansion BUY → +1R
+
+**Wednesday total: +1R**
+
+### Thursday, November 26 — one BUY, stop-loss
+@img https://s3.tradingview.com/snapshots/b/BMvavbwg.png
+
+The indicator gave one BUY signal for a return toward the upper boundary of the range. Price moved sideways for a while, then went lower and hit the stop-loss.
+
+- BUY → −1R
+
+**Thursday total: −1R**
+
+### Friday, November 27 — one clean BUY, 1:2.8
+@img https://s3.tradingview.com/snapshots/5/5VcV8Qq3.png
+
+Friday gave the best setup of the week. Price dropped sharply below the pre-market range, far from its boundary. The indicator confirmed a BUY around 26,309, with a compact stop below the low.
+
+From there, price returned all the way to the upper boundary near 26,699. Because the entry was far from the range and the stop was compact, this move delivered +2.8R.
+
+- BUY → +2.8R
+
+**Friday total: +2.8R**
+
+## What does this week show us?
+
+**1. A weaker week can still be a positive week.** Two stop-losses and only one signal on most days. But one well-placed setup with a good risk-to-reward ratio covered both losses.
+
+**2. Risk-to-reward matters more than the number of targets.** Wednesday's first BUY reached its target, but we skip setups with less than 1R to the range boundary. Friday's BUY shows the opposite: an entry far from the range with a compact stop.
+
+**3. Some targets need time.** Tuesday's Expansion SELL reached 1:1 only the next day. Breakeven and partial closes help to hold such trades calmly.
+
+**4. Consistency over several months.** Since we started these weekly reviews, following only the indicator's signals and taking 1–2 setups per day has not produced a losing week so far. That is an observation about past weeks, not a promise about future ones.
+
+## Important notes
+
+The weekly +3.8R result includes only counted setups and their outcomes. Historical indicator performance does not guarantee future results. Actual execution, spreads, slippage and position management can produce different outcomes.

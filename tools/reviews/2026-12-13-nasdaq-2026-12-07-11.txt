@@ -1,0 +1,101 @@
+title: NASDAQ Pre-Market Range Sweep — Weekly Review, December 7–11, 2026
+slug: nasdaq-2026-12-07-11
+dates: December 7–11, 2026
+date: 2026-12-13
+result: +6.5R
+tv: https://www.tradingview.com/chart/NAS100USD/ORGa4IbR-NASDAQ-PRE-MARKET-RANGE-SWEEP-INDICATOR-December-7-11-2026/
+cover: https://s3.tradingview.com/o/ORGa4IbR_big.png
+summary: A calm, disciplined week: three targets on Monday, 1:2.5 on Wednesday, a textbook 1:1 on Thursday — plus two simple rules: no trading on FOMC, no holding over the weekend.
+---
+A calm, disciplined week. Three clean targets on Monday, a 1:2.5 return on Wednesday, a textbook 1:1 on Thursday — and two simple rules that kept us out of trouble: no trading on FOMC, and no holding positions over the weekend.
+
+## The week in numbers
+
+- **8** counted signals
+- **6** targets reached
+- **1** stop-loss
+- **1** trade closed flat before the weekend
+
+**Weekly result: +6.5R.** Monday: +3R. Tuesday: 0R. Wednesday: +2.5R. Thursday: +1R. Friday: 0R.
+
+> This educational review evaluates historical indicator signals using their illustrated entries, stop-losses and targets. The R results represent theoretical setup outcomes, not personal trading profits or a record of executed trades.
+
+### Monday, December 7 — BUY, two Expansion SELLs: three targets
+@img https://s3.tradingview.com/snapshots/z/ZRlFEVHi.png
+
+After the sweep below the range, the indicator confirmed a BUY around 26,575. Price reached the take profit near 26,633 almost immediately.
+
+Later, the market broke down below the range, and the indicator gave an Expansion SELL around 26,510. It reached its target near 26,452.
+
+After a short pause, a second Expansion SELL appeared around 26,451. This one needed more time, but by 19:30 New York time it reached its target near 26,357.
+
+- BUY → +1R
+- Expansion SELL → +1R
+- Expansion SELL → +1R
+
+**Monday total: +3R**
+
+### Tuesday, December 8 — SELL target, then Expansion SELL stop
+@img https://s3.tradingview.com/snapshots/g/gddsy3OB.png
+
+The SELL signal appeared around 26,623 after the sweep above the range. The stop was wide, and the distance to the opposite range boundary was less than 1R.
+
+That's where our protection rule works: when price reached the range boundary, the stop was moved to breakeven. The breakeven was never touched, and price continued to 1:1 near 26,463.
+
+Then an Expansion SELL appeared around 26,465. Price stayed low for a while, then turned up and hit the stop. One good signal, one weak Expansion. The day finished flat.
+
+- SELL → +1R
+- Expansion SELL → −1R
+
+**Tuesday total: 0R**
+
+### Wednesday, December 9 — one SELL at 1:2.5, then FOMC
+@img https://s3.tradingview.com/snapshots/3/3mV6Lor4.png
+
+The indicator gave one SELL for a return into the range around 26,825. Price returned to the range and reached the upper boundary near 26,633. We closed the trade there at +2.5R.
+
+Later in the day came the FOMC decision. We don't take signals on FOMC or NFP days during the news. It's a simple rule: these releases throw price in every direction, and no setup is reliable in that kind of volatility.
+
+- SELL → +2.5R
+
+**Wednesday total: +2.5R**
+
+### Thursday, December 10 — one SELL, a clean 1:1 at the lower boundary
+@img https://s3.tradingview.com/snapshots/k/KCgutOVr.png
+
+A beautiful day. One SELL signal around 26,741 after the sweep above the range. The 1:1 target landed exactly on the lower boundary of the range near 26,471 — and price reached it precisely there.
+
+No nerves, no stress. 1:1 taken, day finished.
+
+- SELL → +1R
+
+**Thursday total: +1R**
+
+### Friday, December 11 — one SELL, closed flat before the weekend
+@img https://s3.tradingview.com/snapshots/q/qzCpxcuW.png
+
+The indicator gave one SELL for a return into the range around 26,348. But Friday's volatility dropped sharply, and the trade didn't reach its target before the close.
+
+We don't hold positions over the weekend: nobody knows what happens in two days, and gaps can move price far away from the stop. Even closing in the last minute, the trade would have ended at breakeven or in a small profit. So we count it as zero and don't carry the signal into next week.
+
+- SELL → 0R
+
+**Friday total: 0R**
+
+## What does this week show us?
+
+Good weeks are made of simple rules followed every day:
+
+- take the setup the indicator gives, with a stop on every trade;
+- move the stop to breakeven at the range boundary or at 1R;
+- take 1:1 calmly — or more when the range boundary is far away;
+- skip FOMC and NFP releases;
+- close everything before the weekend.
+
+None of these rules is complicated. What matters is following them consistently — on strong weeks and on weak ones.
+
+Since we started these weekly reviews several months ago, following only the indicator's signals with 1–2 setups a day has not produced a losing week so far. That is an observation about past weeks, not a promise about future ones.
+
+## Important notes
+
+The weekly +6.5R result includes only counted setups and their outcomes. Historical indicator performance does not guarantee future results. Actual execution, spreads, slippage and position management can produce different outcomes.

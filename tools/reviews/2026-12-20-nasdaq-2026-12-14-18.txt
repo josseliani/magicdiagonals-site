@@ -1,0 +1,93 @@
+title: NASDAQ Pre-Market Range Sweep — Weekly Review, December 14–18, 2026
+slug: nasdaq-2026-12-14-18
+dates: December 14–18, 2026
+date: 2026-12-20
+result: +5.3R
+tv: https://www.tradingview.com/chart/NAS100USD/JsqPPLqa-NASDAQ-PRE-MARKET-RANGE-SWEEP-INDICATOR-December-14-18-2026/
+cover: https://s3.tradingview.com/j/JsqPPLqa_big.png
+summary: A strong start, a flat Tuesday, a clean 1:2 on Wednesday — then two days of a powerful one-way rally, and the counter-trend signals still didn't drive the week into losses.
+---
+A strong start, a flat Tuesday, a clean 1:2 on Wednesday — and then two days of a powerful one-way rally that tested the discipline of any counter-trend signal.
+
+And still, the indicator didn't drive us into losses.
+
+## The week in numbers
+
+- **9** counted signals
+- **6** targets reached
+- **3** stop-losses
+
+**Weekly result: +5.3R.** Monday: +3.3R. Tuesday: 0R. Wednesday: +2R. Thursday: −1R. Friday: +1R.
+
+> This educational review evaluates historical indicator signals using their illustrated entries, stop-losses and targets. The R results represent theoretical setup outcomes, not personal trading profits or a record of executed trades.
+
+### Monday, December 14 — Range SELL 1:2.3, then Expansion SELL 1:1
+@img https://s3.tradingview.com/snapshots/2/2Cm07kcH.png
+
+A great start to the week. The first signal was a SELL for a return into the range around 26,598. Before the signal, price had moved far away from the range — more than its full width. By the rules of the strategy, in this case we take profit at the range boundary. The upper boundary near 26,400 delivered +2.3R.
+
+Later, price broke out of the range on the other side, and the indicator gave an Expansion SELL around 26,223. Based on where a reasonable stop could be placed, we take at least 1:1 — slightly before the target drawn by the indicator. The trade went through without any drama.
+
+- Range SELL → +2.3R
+- Expansion SELL → +1R
+
+**Monday total: +3.3R**
+
+### Tuesday, December 15 — BUY stop, then BUY with a short stop
+@img https://s3.tradingview.com/snapshots/l/lYLmMi6p.png
+
+The first BUY signal hit its stop-loss. The second BUY around 25,910 had a short stop. Price moved almost to 1:3, but it didn't reach the lower boundary of the range.
+
+A reminder: once price reaches 1:1, we start protecting the trade — managing it and taking partial profit. So we count this trade as +1R, and the day finishes flat.
+
+- First BUY → −1R
+- Second BUY → +1R
+
+**Tuesday total: 0R**
+
+### Wednesday, December 16 — one SELL, 1:2
+@img https://s3.tradingview.com/snapshots/x/XBNWS20x.png
+
+One SELL for a return into the range around 26,107, with the stop near 26,144. Price returned to the range and reached the lower boundary near 26,033. A clean +2R.
+
+- SELL → +2R
+
+**Wednesday total: +2R**
+
+### Thursday, December 17 — strong trend up: two stops, then +1R
+@img https://s3.tradingview.com/snapshots/h/hUq0SBWD.png
+
+Thursday brought a very strong trend up. Price moved far, far away from the range boundary. The indicator tried to give signals for a return into the range. The first SELL hit its stop. The second SELL hit its stop too.
+
+The third SELL around 27,323 worked. Price actually gave about 2.5R, but we count +1R.
+
+This is exactly where discipline matters: place your stops, accept that some days end in a loss, and don't get greedy with profit.
+
+- First SELL → −1R
+- Second SELL → −1R
+- Third SELL → +1R
+
+**Thursday total: −1R**
+
+### Friday, December 18 — one SELL, +1R
+@img https://s3.tradingview.com/snapshots/y/y2ug3Tcv.png
+
+One signal on Friday: a SELL around 27,772. Price gave about 2R from the entry. We record +1R and don't stretch anything. When we entered, we had no way of knowing how far price would go — and our rule is to take at least 1R.
+
+- SELL → +1R
+
+**Friday total: +1R**
+
+## What does this week show us?
+
+The indicator gives strict signals by its own system. For a continuation signal from the pre-market range, price still has to come back and test the boundary. The indicator doesn't fire into empty space — it needs to know where a reasonable stop can be placed.
+
+On Thursday and Friday, NASDAQ was in a powerful trend up. Yes, such a move can be traded with other strategies — understanding the trend and taking only longs. But this review is not about trading strategies in general. It's only about the signals of our free indicator, and what happens if you simply follow them.
+
+The answer this week: even with price flying up for two days, the signals didn't drive us into losses. The week finished at +5.3R.
+
+Since we started these weekly reviews several months ago, following only the indicator's signals with 1–2 setups a day has not produced a losing week so far. That is an observation about past weeks, not a promise about future ones.
+
+## Important notes
+
+The weekly +5.3R result includes only counted setups and their outcomes. Historical indicator performance does not guarantee future results. Actual execution, spreads, slippage and position management can produce different outcomes.
