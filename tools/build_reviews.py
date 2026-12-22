@@ -100,7 +100,7 @@ def render_body(body):
         elif t.startswith('@img '):
             flush()
             src, _, opt = t[5:].strip().partition('|')
-            src = src.strip(); sty = ' style="max-width:300px"' if opt.strip() == 'small' else ''
+            src = src.strip(); sty = ' style="max-width:460px"' if opt.strip() == 'small' else ''
             fig=f'<figure{sty}><a href="{src}" target="_blank" rel="noopener"><img loading="lazy" src="{src}" alt="Chart screenshot"></a></figure>'
             if day_open and not day_img: day_img=fig
             else: out.append(fig)
