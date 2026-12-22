@@ -60,6 +60,7 @@ footer div{display:flex;gap:18px;flex-wrap:wrap}
 
 def inline(s):
     s = html.escape(s)
+    s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{m.group(2)}" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px"' + (' target="_blank" rel="noopener"' if m.group(2).startswith('http') else '') + f'>{m.group(1)}</a>', s)
     return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
 
 def parse(path):
@@ -188,6 +189,7 @@ def build():
         (out_dir / 'index.html').write_text(index, encoding='utf-8')
         allurls.append(base)
     urls = ['https://magicdiagonals.com' + u for u in ['/', '/ru.html', '/de.html', '/es.html', '/ja.html', '/zh.html', '/risk-calculator/']] + allurls
+    urls += ['https://magicdiagonals.com/' + str(p.relative_to(ROOT)).replace('index.html','') for p in sorted((ROOT/'learn').rglob('*.html'))]
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')

@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use the risk calculator: lot size from your risk, stop and daily limit | Magic Diagonals</title><meta name="description" content="Enter your balance, risk per trade, entry and stop — get the lot size. Plus the daily-limit check for prop accounts, with worked examples for gold, NASDAQ and EURUSD.">
+<link rel="canonical" href="https://magicdiagonals.com/learn/risk-calculator-guide.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="How to use the risk calculator: lot size from your risk, stop and daily limit | Magic Diagonals"><meta property="og:description" content="Enter your balance, risk per trade, entry and stop — get the lot size. Plus the daily-limit check for prop accounts, with worked examples for gold, NASDAQ and EURUSD."><meta property="og:url" content="https://magicdiagonals.com/learn/risk-calculator-guide.html"><meta property="og:image" content="https://magicdiagonals.com/learn/img/spec-xauusd.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1110;color:#f0f0e9;font:17px/1.7 Arial,sans-serif;--accent:#d9bc78;--muted:#a5afa9}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+header{height:72px;border-bottom:1px solid #303a34;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:16px}
+.brand{font-size:12px;letter-spacing:3px;font-weight:bold;line-height:1.4}
+.nav{display:flex;gap:22px;font-size:13px;color:#d6dbd7}
+.outline,.button{display:inline-flex;padding:11px 19px;border:1px solid #657060;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}
+.button{background:var(--accent);color:#101715;border-color:var(--accent);font-weight:bold}
+main{max-width:780px;margin:0 auto;padding:46px 22px 30px}
+.eyebrow{color:var(--accent);letter-spacing:2.3px;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+h1{font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:-1.2px;line-height:1.12;margin:0 0 14px}
+h1 em,h2 em{font-family:Georgia,serif;color:var(--accent)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.result{color:var(--accent);font-weight:bold}
+h2{font-weight:400;font-size:27px;letter-spacing:-.5px;margin:44px 0 12px;line-height:1.25}
+h3{font-size:19px;margin:0 0 8px;color:var(--accent);letter-spacing:.3px}
+p{margin:0 0 16px;color:#dfe4e0}ul{margin:0 0 18px;padding-left:22px;color:#dfe4e0}li{margin:4px 0}
+.note{font-size:13.5px;color:var(--muted);border-left:2px solid #3a463f;padding-left:12px}
+figure{margin:22px 0 26px}figure img{border-radius:14px;border:1px solid #2c3430;width:100%}
+.day{border-top:1px solid #2c3430;padding-top:30px;margin-top:34px}
+.day-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.day-grid figure{margin:4px 0 0}
+@media(max-width:760px){.day-grid{grid-template-columns:1fr}.nav{display:none}}
+.cta{margin:46px 0 10px;padding:26px;border:1px solid #2f3b35;border-radius:18px;background:#121816}
+.cta h2{margin-top:0;font-size:24px}.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.more{margin-top:40px}.more a{display:block;padding:14px 0;border-top:1px solid #2c3430}.more a:hover{color:var(--accent)}
+.card{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px solid #2c3430;align-items:center}
+.card img{border-radius:10px;border:1px solid #2c3430}.card h3{color:#f0f0e9;font-size:18px;margin:0 0 6px}
+.card p{font-size:15px;color:var(--muted);margin:0}.card:hover h3{color:var(--accent)}
+@media(max-width:520px){.card{grid-template-columns:96px 1fr;gap:14px}}
+footer{border-top:1px solid #303a34;padding:26px 5%;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer div{display:flex;gap:18px;flex-wrap:wrap}
+</style></head><body>
+<header><a class="brand" href="/">MAGIC<br>DIAGONALS</a><nav class="nav"><a href="/#products">Indicators</a><a href="/reviews/">Weekly reviews</a><a href="/risk-calculator/?lang=en">Risk calculator</a></nav><a class="outline" href="/#access">See plans ↓</a></header>
+<main><p class="eyebrow"><a href="./">Education</a> · Risk · Calculator</p>
+<h1>How to use the risk calculator: lot size from your risk, stop and daily limit</h1>
+<p class="meta"><span>josseliani · Magic Diagonals</span></p>
+<p>The most common mistake in trading is not a bad entry. It is a lot size chosen &quot;by feel&quot;. One trade with a lot that is too big can erase a week of good trades — or break the daily loss rule of a prop account.</p>
+<p>Our free <a href="/risk-calculator/?lang=en" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">risk calculator</a> answers one question: <strong>what lot should I open so that a stop-loss costs exactly the risk I chose?</strong></p>
+<figure><a href="/learn/img/calculator.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/calculator.jpg" alt="Chart screenshot"></a></figure>
+<h2>What you enter</h2>
+<ul><li><strong>Balance, USD</strong> — your account balance.</li><li><strong>Risk per trade, %</strong> — how much of the balance you accept to lose if the stop is hit. Many traders use 0.5–1%.</li><li><strong>Entry price</strong> and <strong>Stop price</strong> — from your chart.</li><li><strong>Today&#x27;s result, USD</strong> and <strong>Daily limit, %</strong> — optional, for the daily loss check (see below).</li></ul>
+<p>At the top you choose the market: <strong>EURUSD</strong>, <strong>Gold</strong> or <strong>NASDAQ</strong>. These presets hold typical contract settings. Under <strong>Edit</strong> you can change the contract size, lot step, minimum lot and the conversion to USD — take them from your broker&#x27;s <a href="mt5-symbol-specification.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">MT5 symbol specification</a>.</p>
+<h2>How the lot is calculated</h2>
+<p>Risk in money = distance from entry to stop × contract size × lots × conversion to USD.</p>
+<p>The calculator turns this around: it takes the money you are ready to risk and finds the lot, rounded down to your broker&#x27;s lot step.</p>
+<h2>Example 1: gold</h2>
+<p>Balance $10,000, risk 1% = <strong>$100</strong>. Entry 2,700, stop 2,690: the distance is $10.</p>
+<p>With a contract of 100 ounces, 1 lot loses $10 × 100 = $1,000 at the stop. To lose $100, you need <strong>0.10 lot</strong>.</p>
+<h2>Example 2: NASDAQ</h2>
+<p>Same $100 risk. Entry 20,000, stop 19,950: 50 points. Contract 1, so 1 lot loses $50 at the stop. Lot = <strong>2.00</strong>.</p>
+<h2>Example 3: EURUSD</h2>
+<p>Same $100 risk. Entry 1.0800, stop 1.0750: 50 pips (0.0050). Contract 100,000, so 1 lot loses $500 at the stop. Lot = <strong>0.20</strong>.</p>
+<p>Three very different lots — and exactly the same risk. This is the whole point: the lot follows the stop, not your mood.</p>
+<h2>The daily limit (for prop accounts)</h2>
+<p>Prop firms usually have a daily loss rule, for example 5% of the balance. The calculator checks every new trade against it.</p>
+<p>Example: balance $10,000, daily limit 5% = $500. Today you are already at −$200. Available before the trade: $300. The new trade risks $100, so $200 remains after it, and 60% of the daily limit would be used.</p>
+<p>If the trade doesn&#x27;t fit, the calculator shows the status <strong>CAUTION</strong> or <strong>STOP</strong> and the maximum lot that still fits in the remaining limit.</p>
+<p>Note: a profit earned today does not increase the loss budget. And if you already have open positions, add their risk separately.</p>
+<h2>What the calculator does not include</h2>
+<ul><li>spread, commission and slippage;</li><li>margin and open positions;</li><li>your real result from MT5 — today&#x27;s result is entered by hand.</li></ul>
+<p>So treat the lot as a planning number and keep a small safety margin, especially on fast markets and around news.</p>
+<h2>Install it on your phone</h2>
+<p>The calculator works as an app. On iPhone: open it in Safari → Share → Add to Home Screen. On Android: Chrome menu → Install app or Add to Home screen. After that, open it from the icon — it works even with a weak connection.</p>
+<p><a href="/risk-calculator/?lang=en" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">Open the risk calculator</a></p>
+<div class="cta"><div class="cta-row"><a class="button" href="/risk-calculator/?lang=en">Open the free risk calculator ↗</a><a class="outline" href="/reviews/">Weekly NASDAQ reviews →</a><a class="outline" href="https://t.me/magicdiagonals">Telegram ↗</a></div></div>
+<div class="more"><p class="eyebrow">All articles</p><a href="win-rate-profit-factor.html">Win rate vs Profit Factor: why 40% winners can make money and 80% can lose</a><a href="mt5-symbol-specification.html">Where to find the symbol specification in MT5 (and what the calculator needs from it)</a></div>
+<p class="note"><a href="/learn/ru/risk-calculator-guide.html" style="color:var(--accent)">Русская версия →</a></p>
+</main><footer><span>© Magic Diagonals · josseliani</span><div><a href="https://t.me/magicdiagonals">Telegram ↗︎</a><a href="https://www.instagram.com/magicdiagonals/">Instagram ↗︎</a><a href="https://www.youtube.com/@magicdiagonals" target="_blank" rel="noopener">YouTube ↗︎</a><a href="/">Main page</a></div></footer>
+<script defer src="/umami-site.js"></script></body></html>

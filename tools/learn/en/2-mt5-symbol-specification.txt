@@ -1,0 +1,65 @@
+title: Where to find the symbol specification in MT5 (and what the calculator needs from it)
+slug: mt5-symbol-specification
+order: 2
+tag: MT5 · Risk
+thumb: /learn/img/spec-xauusd.jpg
+summary: Contract size, profit currency, minimum lot and lot step — where to find them in MetaTrader 5, with real examples for gold, NASDAQ, DAX, EURUSD and CADJPY.
+date: 2026-12-22
+---
+To calculate a position size correctly, you need to know how your broker defines the instrument. The same "gold" or "NASDAQ" can have a different contract size at different brokers — and then the same lot means a completely different risk.
+
+All of this is in one window in MetaTrader 5: the symbol **Specification**.
+
+## How to open it
+
+- Open **Market Watch** (Ctrl+M).
+- Right-click the symbol you trade.
+- Choose **Specification**.
+
+The window shows everything about the instrument: contract size, currencies, minimum lot, swaps, commission and trading hours.
+
+## The four fields the calculator needs
+
+- **Contract size** — how many units one lot contains. This is the most important field.
+- **Profit currency** — the currency in which profit and loss are counted.
+- **Minimal volume** — the smallest lot you can open.
+- **Volume step** — how the lot can be increased (0.01 means 0.01, 0.02, 0.03…).
+
+**Digits** also helps: it shows how many decimals the price has, so you enter entry and stop correctly.
+
+## Gold (XAUUSD)
+@img /learn/img/spec-xauusd.jpg
+
+Contract size **100 XAU** (100 ounces), profit currency **USD**. A move of $1 in the gold price changes the result of 1 lot by $100. Minimum lot 0.01, step 0.01. In the calculator: contract 100, conversion factor 1.
+
+## NASDAQ 100 (US Tech 100 CFD)
+@img /learn/img/spec-ustech.jpg
+
+Contract size **1**, profit currency **USD**. One point of the index = $1 per lot. In the calculator: contract 1, factor 1.
+
+Note: here the broker shows Tick size 0.0 and Tick value 0. That happens with some CFDs. Our calculator doesn't need these fields — it uses the contract size.
+
+## DAX 40 (DE 40 CFD)
+@img /learn/img/spec-de40.jpg
+
+Contract size **1**, but profit currency **EUR**. One point = €1 per lot, not $1. If your account is in USD, the calculator needs the conversion factor: the current EURUSD rate (for example, 1.10 means €1 = $1.10).
+
+## EURUSD
+@img /learn/img/spec-eurusd.jpg
+
+Contract size **100 000 EUR**, profit currency **USD**. A move of 0.0001 (one pip) = $10 per lot. In the calculator: contract 100000, factor 1.
+
+## CADJPY
+@img /learn/img/spec-cadjpy.jpg
+
+Contract size **100 000 CAD**, profit currency **JPY**. Profit is counted in yen, so for a USD account the factor is 1 ÷ USDJPY. With USDJPY at 150, the factor is 1 ÷ 150 ≈ 0.00667.
+
+## Why it matters
+
+Contract sizes differ between brokers and account types. An index can have a contract of 1 at one broker and 10 at another. If you enter the wrong contract size, the calculator will show a lot that is ten times too big or too small.
+
+So the rule is simple: before you use any position-size calculator, open the specification of your own symbol at your own broker and check the contract size and the profit currency.
+
+In the same window you can also check the **commission**, the **swaps** (and the day when a triple swap is charged) and the **trading sessions** — useful to know before holding a trade overnight.
+
+Next: [how to use the risk calculator](risk-calculator-guide.html).

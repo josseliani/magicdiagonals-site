@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where to find the symbol specification in MT5 (and what the calculator needs from it) | Magic Diagonals</title><meta name="description" content="Contract size, profit currency, minimum lot and lot step — where to find them in MetaTrader 5, with real examples for gold, NASDAQ, DAX, EURUSD and CADJPY.">
+<link rel="canonical" href="https://magicdiagonals.com/learn/mt5-symbol-specification.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="Where to find the symbol specification in MT5 (and what the calculator needs from it) | Magic Diagonals"><meta property="og:description" content="Contract size, profit currency, minimum lot and lot step — where to find them in MetaTrader 5, with real examples for gold, NASDAQ, DAX, EURUSD and CADJPY."><meta property="og:url" content="https://magicdiagonals.com/learn/mt5-symbol-specification.html"><meta property="og:image" content="https://magicdiagonals.com/learn/img/spec-xauusd.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1110;color:#f0f0e9;font:17px/1.7 Arial,sans-serif;--accent:#d9bc78;--muted:#a5afa9}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+header{height:72px;border-bottom:1px solid #303a34;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:16px}
+.brand{font-size:12px;letter-spacing:3px;font-weight:bold;line-height:1.4}
+.nav{display:flex;gap:22px;font-size:13px;color:#d6dbd7}
+.outline,.button{display:inline-flex;padding:11px 19px;border:1px solid #657060;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}
+.button{background:var(--accent);color:#101715;border-color:var(--accent);font-weight:bold}
+main{max-width:780px;margin:0 auto;padding:46px 22px 30px}
+.eyebrow{color:var(--accent);letter-spacing:2.3px;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+h1{font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:-1.2px;line-height:1.12;margin:0 0 14px}
+h1 em,h2 em{font-family:Georgia,serif;color:var(--accent)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.result{color:var(--accent);font-weight:bold}
+h2{font-weight:400;font-size:27px;letter-spacing:-.5px;margin:44px 0 12px;line-height:1.25}
+h3{font-size:19px;margin:0 0 8px;color:var(--accent);letter-spacing:.3px}
+p{margin:0 0 16px;color:#dfe4e0}ul{margin:0 0 18px;padding-left:22px;color:#dfe4e0}li{margin:4px 0}
+.note{font-size:13.5px;color:var(--muted);border-left:2px solid #3a463f;padding-left:12px}
+figure{margin:22px 0 26px}figure img{border-radius:14px;border:1px solid #2c3430;width:100%}
+.day{border-top:1px solid #2c3430;padding-top:30px;margin-top:34px}
+.day-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.day-grid figure{margin:4px 0 0}
+@media(max-width:760px){.day-grid{grid-template-columns:1fr}.nav{display:none}}
+.cta{margin:46px 0 10px;padding:26px;border:1px solid #2f3b35;border-radius:18px;background:#121816}
+.cta h2{margin-top:0;font-size:24px}.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.more{margin-top:40px}.more a{display:block;padding:14px 0;border-top:1px solid #2c3430}.more a:hover{color:var(--accent)}
+.card{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px solid #2c3430;align-items:center}
+.card img{border-radius:10px;border:1px solid #2c3430}.card h3{color:#f0f0e9;font-size:18px;margin:0 0 6px}
+.card p{font-size:15px;color:var(--muted);margin:0}.card:hover h3{color:var(--accent)}
+@media(max-width:520px){.card{grid-template-columns:96px 1fr;gap:14px}}
+footer{border-top:1px solid #303a34;padding:26px 5%;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer div{display:flex;gap:18px;flex-wrap:wrap}
+</style></head><body>
+<header><a class="brand" href="/">MAGIC<br>DIAGONALS</a><nav class="nav"><a href="/#products">Indicators</a><a href="/reviews/">Weekly reviews</a><a href="/risk-calculator/?lang=en">Risk calculator</a></nav><a class="outline" href="/#access">See plans ↓</a></header>
+<main><p class="eyebrow"><a href="./">Education</a> · MT5 · Risk</p>
+<h1>Where to find the symbol specification in MT5 (and what the calculator needs from it)</h1>
+<p class="meta"><span>josseliani · Magic Diagonals</span></p>
+<p>To calculate a position size correctly, you need to know how your broker defines the instrument. The same &quot;gold&quot; or &quot;NASDAQ&quot; can have a different contract size at different brokers — and then the same lot means a completely different risk.</p>
+<p>All of this is in one window in MetaTrader 5: the symbol <strong>Specification</strong>.</p>
+<h2>How to open it</h2>
+<ul><li>Open <strong>Market Watch</strong> (Ctrl+M).</li><li>Right-click the symbol you trade.</li><li>Choose <strong>Specification</strong>.</li></ul>
+<p>The window shows everything about the instrument: contract size, currencies, minimum lot, swaps, commission and trading hours.</p>
+<h2>The four fields the calculator needs</h2>
+<ul><li><strong>Contract size</strong> — how many units one lot contains. This is the most important field.</li><li><strong>Profit currency</strong> — the currency in which profit and loss are counted.</li><li><strong>Minimal volume</strong> — the smallest lot you can open.</li><li><strong>Volume step</strong> — how the lot can be increased (0.01 means 0.01, 0.02, 0.03…).</li></ul>
+<p><strong>Digits</strong> also helps: it shows how many decimals the price has, so you enter entry and stop correctly.</p>
+<h2>Gold (XAUUSD)</h2>
+<figure><a href="/learn/img/spec-xauusd.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-xauusd.jpg" alt="Chart screenshot"></a></figure>
+<p>Contract size <strong>100 XAU</strong> (100 ounces), profit currency <strong>USD</strong>. A move of $1 in the gold price changes the result of 1 lot by $100. Minimum lot 0.01, step 0.01. In the calculator: contract 100, conversion factor 1.</p>
+<h2>NASDAQ 100 (US Tech 100 CFD)</h2>
+<figure><a href="/learn/img/spec-ustech.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-ustech.jpg" alt="Chart screenshot"></a></figure>
+<p>Contract size <strong>1</strong>, profit currency <strong>USD</strong>. One point of the index = $1 per lot. In the calculator: contract 1, factor 1.</p>
+<p>Note: here the broker shows Tick size 0.0 and Tick value 0. That happens with some CFDs. Our calculator doesn&#x27;t need these fields — it uses the contract size.</p>
+<h2>DAX 40 (DE 40 CFD)</h2>
+<figure><a href="/learn/img/spec-de40.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-de40.jpg" alt="Chart screenshot"></a></figure>
+<p>Contract size <strong>1</strong>, but profit currency <strong>EUR</strong>. One point = €1 per lot, not $1. If your account is in USD, the calculator needs the conversion factor: the current EURUSD rate (for example, 1.10 means €1 = $1.10).</p>
+<h2>EURUSD</h2>
+<figure><a href="/learn/img/spec-eurusd.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-eurusd.jpg" alt="Chart screenshot"></a></figure>
+<p>Contract size <strong>100 000 EUR</strong>, profit currency <strong>USD</strong>. A move of 0.0001 (one pip) = $10 per lot. In the calculator: contract 100000, factor 1.</p>
+<h2>CADJPY</h2>
+<figure><a href="/learn/img/spec-cadjpy.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-cadjpy.jpg" alt="Chart screenshot"></a></figure>
+<p>Contract size <strong>100 000 CAD</strong>, profit currency <strong>JPY</strong>. Profit is counted in yen, so for a USD account the factor is 1 ÷ USDJPY. With USDJPY at 150, the factor is 1 ÷ 150 ≈ 0.00667.</p>
+<h2>Why it matters</h2>
+<p>Contract sizes differ between brokers and account types. An index can have a contract of 1 at one broker and 10 at another. If you enter the wrong contract size, the calculator will show a lot that is ten times too big or too small.</p>
+<p>So the rule is simple: before you use any position-size calculator, open the specification of your own symbol at your own broker and check the contract size and the profit currency.</p>
+<p>In the same window you can also check the <strong>commission</strong>, the <strong>swaps</strong> (and the day when a triple swap is charged) and the <strong>trading sessions</strong> — useful to know before holding a trade overnight.</p>
+<p>Next: <a href="risk-calculator-guide.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">how to use the risk calculator</a>.</p>
+<div class="cta"><div class="cta-row"><a class="button" href="/risk-calculator/?lang=en">Open the free risk calculator ↗</a><a class="outline" href="/reviews/">Weekly NASDAQ reviews →</a><a class="outline" href="https://t.me/magicdiagonals">Telegram ↗</a></div></div>
+<div class="more"><p class="eyebrow">All articles</p><a href="win-rate-profit-factor.html">Win rate vs Profit Factor: why 40% winners can make money and 80% can lose</a><a href="risk-calculator-guide.html">How to use the risk calculator: lot size from your risk, stop and daily limit</a></div>
+<p class="note"><a href="/learn/ru/mt5-symbol-specification.html" style="color:var(--accent)">Русская версия →</a></p>
+</main><footer><span>© Magic Diagonals · josseliani</span><div><a href="https://t.me/magicdiagonals">Telegram ↗︎</a><a href="https://www.instagram.com/magicdiagonals/">Instagram ↗︎</a><a href="https://www.youtube.com/@magicdiagonals" target="_blank" rel="noopener">YouTube ↗︎</a><a href="/">Main page</a></div></footer>
+<script defer src="/umami-site.js"></script></body></html>

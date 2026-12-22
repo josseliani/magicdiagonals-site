@@ -1,0 +1,68 @@
+title: How to use the risk calculator: lot size from your risk, stop and daily limit
+slug: risk-calculator-guide
+order: 3
+tag: Risk · Calculator
+thumb: /learn/img/calculator.jpg
+summary: Enter your balance, risk per trade, entry and stop — get the lot size. Plus the daily-limit check for prop accounts, with worked examples for gold, NASDAQ and EURUSD.
+date: 2026-12-22
+---
+The most common mistake in trading is not a bad entry. It is a lot size chosen "by feel". One trade with a lot that is too big can erase a week of good trades — or break the daily loss rule of a prop account.
+
+Our free [risk calculator](/risk-calculator/?lang=en) answers one question: **what lot should I open so that a stop-loss costs exactly the risk I chose?**
+
+@img /learn/img/calculator.jpg
+
+## What you enter
+
+- **Balance, USD** — your account balance.
+- **Risk per trade, %** — how much of the balance you accept to lose if the stop is hit. Many traders use 0.5–1%.
+- **Entry price** and **Stop price** — from your chart.
+- **Today's result, USD** and **Daily limit, %** — optional, for the daily loss check (see below).
+
+At the top you choose the market: **EURUSD**, **Gold** or **NASDAQ**. These presets hold typical contract settings. Under **Edit** you can change the contract size, lot step, minimum lot and the conversion to USD — take them from your broker's [MT5 symbol specification](mt5-symbol-specification.html).
+
+## How the lot is calculated
+
+Risk in money = distance from entry to stop × contract size × lots × conversion to USD.
+
+The calculator turns this around: it takes the money you are ready to risk and finds the lot, rounded down to your broker's lot step.
+
+## Example 1: gold
+
+Balance $10,000, risk 1% = **$100**. Entry 2,700, stop 2,690: the distance is $10.
+
+With a contract of 100 ounces, 1 lot loses $10 × 100 = $1,000 at the stop. To lose $100, you need **0.10 lot**.
+
+## Example 2: NASDAQ
+
+Same $100 risk. Entry 20,000, stop 19,950: 50 points. Contract 1, so 1 lot loses $50 at the stop. Lot = **2.00**.
+
+## Example 3: EURUSD
+
+Same $100 risk. Entry 1.0800, stop 1.0750: 50 pips (0.0050). Contract 100,000, so 1 lot loses $500 at the stop. Lot = **0.20**.
+
+Three very different lots — and exactly the same risk. This is the whole point: the lot follows the stop, not your mood.
+
+## The daily limit (for prop accounts)
+
+Prop firms usually have a daily loss rule, for example 5% of the balance. The calculator checks every new trade against it.
+
+Example: balance $10,000, daily limit 5% = $500. Today you are already at −$200. Available before the trade: $300. The new trade risks $100, so $200 remains after it, and 60% of the daily limit would be used.
+
+If the trade doesn't fit, the calculator shows the status **CAUTION** or **STOP** and the maximum lot that still fits in the remaining limit.
+
+Note: a profit earned today does not increase the loss budget. And if you already have open positions, add their risk separately.
+
+## What the calculator does not include
+
+- spread, commission and slippage;
+- margin and open positions;
+- your real result from MT5 — today's result is entered by hand.
+
+So treat the lot as a planning number and keep a small safety margin, especially on fast markets and around news.
+
+## Install it on your phone
+
+The calculator works as an app. On iPhone: open it in Safari → Share → Add to Home Screen. On Android: Chrome menu → Install app or Add to Home screen. After that, open it from the icon — it works even with a weak connection.
+
+[Open the risk calculator](/risk-calculator/?lang=en)

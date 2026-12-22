@@ -1,0 +1,72 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Win rate и профит-фактор: почему 40% прибыльных сделок могут зарабатывать, а 80% — терять | Magic Diagonals</title><meta name="description" content="Win rate показывает, как часто вы выигрываете. Профит-фактор — окупают ли выигрыши убытки. Как читать оба показателя вместе, на простых примерах в R.">
+<link rel="canonical" href="https://magicdiagonals.com/learn/ru/win-rate-profit-factor.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="Win rate и профит-фактор: почему 40% прибыльных сделок могут зарабатывать, а 80% — терять | Magic Diagonals"><meta property="og:description" content="Win rate показывает, как часто вы выигрываете. Профит-фактор — окупают ли выигрыши убытки. Как читать оба показателя вместе, на простых примерах в R."><meta property="og:url" content="https://magicdiagonals.com/learn/ru/win-rate-profit-factor.html"><meta property="og:image" content="https://magicdiagonals.com/learn/img/spec-xauusd.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1110;color:#f0f0e9;font:17px/1.7 Arial,sans-serif;--accent:#d9bc78;--muted:#a5afa9}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+header{height:72px;border-bottom:1px solid #303a34;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:16px}
+.brand{font-size:12px;letter-spacing:3px;font-weight:bold;line-height:1.4}
+.nav{display:flex;gap:22px;font-size:13px;color:#d6dbd7}
+.outline,.button{display:inline-flex;padding:11px 19px;border:1px solid #657060;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}
+.button{background:var(--accent);color:#101715;border-color:var(--accent);font-weight:bold}
+main{max-width:780px;margin:0 auto;padding:46px 22px 30px}
+.eyebrow{color:var(--accent);letter-spacing:2.3px;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+h1{font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:-1.2px;line-height:1.12;margin:0 0 14px}
+h1 em,h2 em{font-family:Georgia,serif;color:var(--accent)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.result{color:var(--accent);font-weight:bold}
+h2{font-weight:400;font-size:27px;letter-spacing:-.5px;margin:44px 0 12px;line-height:1.25}
+h3{font-size:19px;margin:0 0 8px;color:var(--accent);letter-spacing:.3px}
+p{margin:0 0 16px;color:#dfe4e0}ul{margin:0 0 18px;padding-left:22px;color:#dfe4e0}li{margin:4px 0}
+.note{font-size:13.5px;color:var(--muted);border-left:2px solid #3a463f;padding-left:12px}
+figure{margin:22px 0 26px}figure img{border-radius:14px;border:1px solid #2c3430;width:100%}
+.day{border-top:1px solid #2c3430;padding-top:30px;margin-top:34px}
+.day-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.day-grid figure{margin:4px 0 0}
+@media(max-width:760px){.day-grid{grid-template-columns:1fr}.nav{display:none}}
+.cta{margin:46px 0 10px;padding:26px;border:1px solid #2f3b35;border-radius:18px;background:#121816}
+.cta h2{margin-top:0;font-size:24px}.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.more{margin-top:40px}.more a{display:block;padding:14px 0;border-top:1px solid #2c3430}.more a:hover{color:var(--accent)}
+.card{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px solid #2c3430;align-items:center}
+.card img{border-radius:10px;border:1px solid #2c3430}.card h3{color:#f0f0e9;font-size:18px;margin:0 0 6px}
+.card p{font-size:15px;color:var(--muted);margin:0}.card:hover h3{color:var(--accent)}
+@media(max-width:520px){.card{grid-template-columns:96px 1fr;gap:14px}}
+footer{border-top:1px solid #303a34;padding:26px 5%;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer div{display:flex;gap:18px;flex-wrap:wrap}
+body{--accent:#a3c9ee}</style></head><body>
+<header><a class="brand" href="/ru">MAGIC<br>DIAGONALS</a><nav class="nav"><a href="/ru#products">Индикаторы</a><a href="/reviews/ru/">Обзоры недели</a><a href="/risk-calculator/?lang=ru">Калькулятор риска</a></nav><a class="outline" href="/ru#access">Смотреть тарифы ↓</a></header>
+<main><p class="eyebrow"><a href="./">Обучение</a> · Статистика</p>
+<h1>Win rate и профит-фактор: почему 40% прибыльных сделок могут зарабатывать, а 80% — терять</h1>
+<p class="meta"><span>josseliani · Magic Diagonals</span></p>
+<p>Большинство трейдеров первым делом смотрит на одну цифру — win rate, долю прибыльных сделок. «Стратегия выигрывает в 75% случаев» звучит убедительно. Но сам по себе win rate ничего не говорит о том, зарабатывает ли стратегия.</p>
+<p>Чтобы оценить стратегию, пресет индикатора или собственную торговлю, нужны две цифры вместе: <strong>win rate</strong> и <strong>профит-фактор</strong>.</p>
+<h2>Win rate: как часто вы выигрываете</h2>
+<p>Win rate — доля прибыльных сделок. 6 прибыльных из 10 = win rate 60%.</p>
+<p>Он показывает, как часто вы правы. Но не показывает, сколько вы зарабатываете, когда правы, и сколько теряете, когда ошибаетесь.</p>
+<h2>Профит-фактор: окупают ли выигрыши убытки?</h2>
+<p><strong>Профит-фактор (PF) = сумма прибыли прибыльных сделок ÷ сумма убытков убыточных сделок</strong></p>
+<ul><li>PF больше 1 — выборка прибыльная.</li><li>PF = 1 — в ноль.</li><li>PF меньше 1 — убытки больше прибыли.</li></ul>
+<h2>Два примера в R</h2>
+<p>R — это одна единица риска: расстояние от входа до стопа. Убыток ровно на стоп — это −1R. Прибыль в два раза больше стопа — +2R. Так мы считаем результаты в наших <a href="/reviews/ru/" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">еженедельных обзорах NASDAQ</a>.</p>
+<p><strong>Стратегия А: win rate 80%, и она теряет.</strong> 10 сделок: 8 маленьких выигрышей по +0.2R и 2 полных убытка по −1R.</p>
+<p>Прибыль: 8 × 0.2R = 1.6R. Убыток: 2 × 1R = 2R. PF = 1.6 ÷ 2 = 0.8. Итог: −0.4R.</p>
+<p>Очень высокий win rate, а счёт всё равно уменьшается. Так бывает, когда прибыль забирают слишком рано, а стопы оставляют широкими.</p>
+<p><strong>Стратегия Б: win rate 40%, и она зарабатывает.</strong> 10 сделок: 4 выигрыша по +2.5R и 6 убытков по −1R.</p>
+<p>Прибыль: 4 × 2.5R = 10R. Убыток: 6R. PF = 10 ÷ 6 = 1.67. Итог: +4R.</p>
+<p>Убыточных сделок больше, чем прибыльных, — а выборка явно в плюсе.</p>
+<h2>Win rate, при котором вы выходите в ноль</h2>
+<p>Для каждого соотношения риска к прибыли есть минимальный win rate, ниже которого вы теряете деньги:</p>
+<ul><li>цели 1:1 — нужно больше 50% прибыльных сделок</li><li>цели 1:2 — больше 33%</li><li>цели 1:3 — больше 25%</li></ul>
+<p>Формула: безубыточный win rate = 1 ÷ (1 + прибыль/риск). Поэтому стратегии с целями 1:1 нужен высокий win rate, а стратегия с целями 1:3 может жить с меньшим числом выигрышей.</p>
+<h2>Как читать статистику индикатора</h2>
+<p>Наши Pro-индикаторы показывают Win Rate и Profit Factor в таблице статистики. Когда сравниваете пресеты или настройки, смотрите:</p>
+<ul><li><strong>Обе цифры вместе.</strong> Win rate 70% с PF 1.1 слабее, чем win rate 55% с PF 1.6.</li><li><strong>Количество сделок.</strong> PF 3.0 на 12 сделках значит мало. PF 1.5 на 300 сделках значит гораздо больше.</li><li><strong>Последний период.</strong> Рынок меняется. Смотрите, как сетап работал за последние 1–3 года, а не только на всей истории.</li><li><strong>Издержки.</strong> Спред и комиссия уменьшают прибыль каждой сделки, и сильнее всего страдают маленькие цели.</li><li><strong>Серии убытков.</strong> Даже при хорошем PF бывают серии стопов. Убедитесь, что ваш риск на сделку их выдержит.</li></ul>
+<h2>Что ищем мы</h2>
+<p>На практике нам нравятся сетапы с win rate около 60% и выше и профит-фактором заметно больше 1, примерно с одним сигналом в день. Win rate ниже — нормально, если цели больше (2R и выше), а профит-фактор выше.</p>
+<p class="note">Историческая статистика описывает прошлые сигналы при конкретных настройках, инструменте и периоде. Она не гарантирует будущих результатов.</p>
+<div class="cta"><div class="cta-row"><a class="button" href="/risk-calculator/?lang=ru">Открыть бесплатный калькулятор риска ↗</a><a class="outline" href="/reviews/ru/">Еженедельные обзоры NASDAQ →</a><a class="outline" href="https://t.me/indicatorlabJ">Telegram ↗</a></div></div>
+<div class="more"><p class="eyebrow">Все статьи</p><a href="mt5-symbol-specification.html">Где в MT5 найти спецификацию инструмента (и что из неё нужно калькулятору)</a><a href="risk-calculator-guide.html">Как пользоваться калькулятором риска: лот по риску, стопу и дневному лимиту</a></div>
+<p class="note"><a href="/learn/win-rate-profit-factor.html" style="color:var(--accent)">English version →</a></p>
+</main><footer><span>© Magic Diagonals · josseliani</span><div><a href="https://t.me/indicatorlabJ">Telegram ↗︎</a><a href="https://www.instagram.com/magicdiagonals/">Instagram ↗︎</a><a href="https://www.youtube.com/@magicdiagonals" target="_blank" rel="noopener">YouTube ↗︎</a><a href="/ru">Главная</a></div></footer>
+<script defer src="/umami-site.js"></script></body></html>

@@ -1,0 +1,74 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как пользоваться калькулятором риска: лот по риску, стопу и дневному лимиту | Magic Diagonals</title><meta name="description" content="Вводите баланс, риск на сделку, вход и стоп — получаете лот. Плюс проверка дневного лимита для проп-счетов, с примерами для золота, NASDAQ и EURUSD.">
+<link rel="canonical" href="https://magicdiagonals.com/learn/ru/risk-calculator-guide.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="Как пользоваться калькулятором риска: лот по риску, стопу и дневному лимиту | Magic Diagonals"><meta property="og:description" content="Вводите баланс, риск на сделку, вход и стоп — получаете лот. Плюс проверка дневного лимита для проп-счетов, с примерами для золота, NASDAQ и EURUSD."><meta property="og:url" content="https://magicdiagonals.com/learn/ru/risk-calculator-guide.html"><meta property="og:image" content="https://magicdiagonals.com/learn/img/spec-xauusd.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1110;color:#f0f0e9;font:17px/1.7 Arial,sans-serif;--accent:#d9bc78;--muted:#a5afa9}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+header{height:72px;border-bottom:1px solid #303a34;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:16px}
+.brand{font-size:12px;letter-spacing:3px;font-weight:bold;line-height:1.4}
+.nav{display:flex;gap:22px;font-size:13px;color:#d6dbd7}
+.outline,.button{display:inline-flex;padding:11px 19px;border:1px solid #657060;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}
+.button{background:var(--accent);color:#101715;border-color:var(--accent);font-weight:bold}
+main{max-width:780px;margin:0 auto;padding:46px 22px 30px}
+.eyebrow{color:var(--accent);letter-spacing:2.3px;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+h1{font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:-1.2px;line-height:1.12;margin:0 0 14px}
+h1 em,h2 em{font-family:Georgia,serif;color:var(--accent)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.result{color:var(--accent);font-weight:bold}
+h2{font-weight:400;font-size:27px;letter-spacing:-.5px;margin:44px 0 12px;line-height:1.25}
+h3{font-size:19px;margin:0 0 8px;color:var(--accent);letter-spacing:.3px}
+p{margin:0 0 16px;color:#dfe4e0}ul{margin:0 0 18px;padding-left:22px;color:#dfe4e0}li{margin:4px 0}
+.note{font-size:13.5px;color:var(--muted);border-left:2px solid #3a463f;padding-left:12px}
+figure{margin:22px 0 26px}figure img{border-radius:14px;border:1px solid #2c3430;width:100%}
+.day{border-top:1px solid #2c3430;padding-top:30px;margin-top:34px}
+.day-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.day-grid figure{margin:4px 0 0}
+@media(max-width:760px){.day-grid{grid-template-columns:1fr}.nav{display:none}}
+.cta{margin:46px 0 10px;padding:26px;border:1px solid #2f3b35;border-radius:18px;background:#121816}
+.cta h2{margin-top:0;font-size:24px}.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.more{margin-top:40px}.more a{display:block;padding:14px 0;border-top:1px solid #2c3430}.more a:hover{color:var(--accent)}
+.card{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px solid #2c3430;align-items:center}
+.card img{border-radius:10px;border:1px solid #2c3430}.card h3{color:#f0f0e9;font-size:18px;margin:0 0 6px}
+.card p{font-size:15px;color:var(--muted);margin:0}.card:hover h3{color:var(--accent)}
+@media(max-width:520px){.card{grid-template-columns:96px 1fr;gap:14px}}
+footer{border-top:1px solid #303a34;padding:26px 5%;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer div{display:flex;gap:18px;flex-wrap:wrap}
+body{--accent:#a3c9ee}</style></head><body>
+<header><a class="brand" href="/ru">MAGIC<br>DIAGONALS</a><nav class="nav"><a href="/ru#products">Индикаторы</a><a href="/reviews/ru/">Обзоры недели</a><a href="/risk-calculator/?lang=ru">Калькулятор риска</a></nav><a class="outline" href="/ru#access">Смотреть тарифы ↓</a></header>
+<main><p class="eyebrow"><a href="./">Обучение</a> · Риск · Калькулятор</p>
+<h1>Как пользоваться калькулятором риска: лот по риску, стопу и дневному лимиту</h1>
+<p class="meta"><span>josseliani · Magic Diagonals</span></p>
+<p>Самая частая ошибка в трейдинге — не плохой вход. Это лот, выбранный «на глаз». Одна сделка со слишком большим лотом может стереть неделю хороших сделок — или нарушить правило дневного убытка на проп-счёте.</p>
+<p>Наш бесплатный <a href="/risk-calculator/?lang=ru" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">калькулятор риска</a> отвечает на один вопрос: <strong>какой лот открыть, чтобы стоп-лосс стоил ровно тот риск, который я выбрал?</strong></p>
+<figure><a href="/learn/img/calculator.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/calculator.jpg" alt="Chart screenshot"></a></figure>
+<h2>Что вы вводите</h2>
+<ul><li><strong>Баланс, USD</strong> — баланс счёта.</li><li><strong>Риск на сделку, %</strong> — какую часть баланса вы готовы потерять, если сработает стоп. Многие трейдеры берут 0.5–1%.</li><li><strong>Цена входа</strong> и <strong>Стоп-лосс</strong> — с вашего графика.</li><li><strong>Результат за день, USD</strong> и <strong>Дневной лимит, %</strong> — по желанию, для проверки дневного убытка (о ней ниже).</li></ul>
+<p>Вверху выбираете инструмент: <strong>EURUSD</strong>, <strong>Золото</strong> или <strong>NASDAQ</strong>. В этих пресетах типичные параметры контракта. Через <strong>Изменить</strong> можно поменять размер контракта, шаг лота, минимальный лот и курс перевода в USD — берите их из <a href="mt5-symbol-specification.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">спецификации инструмента в MT5</a> у своего брокера.</p>
+<h2>Как считается лот</h2>
+<p>Риск в деньгах = расстояние от входа до стопа × размер контракта × лоты × курс перевода в USD.</p>
+<p>Калькулятор считает в обратную сторону: берёт сумму, которой вы готовы рискнуть, и находит лот, округляя его вниз до шага лота вашего брокера.</p>
+<h2>Пример 1: золото</h2>
+<p>Баланс $10 000, риск 1% = <strong>$100</strong>. Вход 2 700, стоп 2 690: расстояние $10.</p>
+<p>При контракте 100 унций 1 лот теряет на стопе $10 × 100 = $1 000. Чтобы потерять $100, нужен лот <strong>0.10</strong>.</p>
+<h2>Пример 2: NASDAQ</h2>
+<p>Тот же риск $100. Вход 20 000, стоп 19 950: 50 пунктов. Контракт 1, значит 1 лот теряет на стопе $50. Лот = <strong>2.00</strong>.</p>
+<h2>Пример 3: EURUSD</h2>
+<p>Тот же риск $100. Вход 1.0800, стоп 1.0750: 50 пипсов (0.0050). Контракт 100 000, значит 1 лот теряет на стопе $500. Лот = <strong>0.20</strong>.</p>
+<p>Три совершенно разных лота — и одинаковый риск. В этом весь смысл: лот следует за стопом, а не за настроением.</p>
+<h2>Дневной лимит (для проп-счетов)</h2>
+<p>У проп-фирм обычно есть правило дневного убытка, например 5% от баланса. Калькулятор проверяет каждую новую сделку по этому лимиту.</p>
+<p>Пример: баланс $10 000, дневной лимит 5% = $500. Сегодня вы уже в −$200. Доступно до сделки: $300. Новая сделка рискует $100, значит после неё останется $200, а дневной лимит будет использован на 60%.</p>
+<p>Если сделка не помещается, калькулятор показывает статус <strong>ОСТОРОЖНО</strong> или <strong>СТОП</strong> и максимальный лот, который ещё помещается в остаток лимита.</p>
+<p>Важно: прибыль за сегодня не увеличивает бюджет на убыток. А если у вас уже есть открытые позиции, учитывайте их риск отдельно.</p>
+<h2>Что калькулятор не учитывает</h2>
+<ul><li>спред, комиссию и проскальзывание;</li><li>маржу и открытые позиции;</li><li>ваш реальный результат из MT5 — результат за день вводится вручную.</li></ul>
+<p>Поэтому считайте лот плановым значением и оставляйте небольшой запас, особенно на быстром рынке и около новостей.</p>
+<h2>Установите на телефон</h2>
+<p>Калькулятор работает как приложение. На iPhone: откройте в Safari → «Поделиться» → «На экран Домой». На Android: меню Chrome → «Установить приложение» или «Добавить на главный экран». После этого открывайте его через иконку — он работает даже при слабом интернете.</p>
+<p><a href="/risk-calculator/?lang=ru" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">Открыть калькулятор риска</a></p>
+<div class="cta"><div class="cta-row"><a class="button" href="/risk-calculator/?lang=ru">Открыть бесплатный калькулятор риска ↗</a><a class="outline" href="/reviews/ru/">Еженедельные обзоры NASDAQ →</a><a class="outline" href="https://t.me/indicatorlabJ">Telegram ↗</a></div></div>
+<div class="more"><p class="eyebrow">Все статьи</p><a href="win-rate-profit-factor.html">Win rate и профит-фактор: почему 40% прибыльных сделок могут зарабатывать, а 80% — терять</a><a href="mt5-symbol-specification.html">Где в MT5 найти спецификацию инструмента (и что из неё нужно калькулятору)</a></div>
+<p class="note"><a href="/learn/risk-calculator-guide.html" style="color:var(--accent)">English version →</a></p>
+</main><footer><span>© Magic Diagonals · josseliani</span><div><a href="https://t.me/indicatorlabJ">Telegram ↗︎</a><a href="https://www.instagram.com/magicdiagonals/">Instagram ↗︎</a><a href="https://www.youtube.com/@magicdiagonals" target="_blank" rel="noopener">YouTube ↗︎</a><a href="/ru">Главная</a></div></footer>
+<script defer src="/umami-site.js"></script></body></html>

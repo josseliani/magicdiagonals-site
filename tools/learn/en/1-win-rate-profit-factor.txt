@@ -1,0 +1,67 @@
+title: Win rate vs Profit Factor: why 40% winners can make money and 80% can lose
+slug: win-rate-profit-factor
+order: 1
+tag: Statistics
+thumb: /assets/stats-new.jpg
+summary: Win rate counts how often you win. Profit Factor shows whether the wins pay for the losses. How to read both together, with simple examples in R.
+date: 2026-12-22
+---
+Most traders look at one number first: the win rate. "This strategy wins 75% of the time" sounds convincing. But the win rate alone says nothing about whether the strategy makes money.
+
+To judge a strategy, an indicator preset or your own trading, you need two numbers together: **win rate** and **Profit Factor**.
+
+## Win rate: how often you win
+
+Win rate is the share of winning trades. 6 winners out of 10 trades = 60% win rate.
+
+It tells you how often you are right. It does not tell you how much you earn when you are right, or how much you lose when you are wrong.
+
+## Profit Factor: do the wins pay for the losses?
+
+**Profit Factor = total profit of winning trades ÷ total loss of losing trades**
+
+- PF above 1 — the sample is profitable.
+- PF = 1 — breakeven.
+- PF below 1 — the losses are bigger than the profits.
+
+## Two examples in R
+
+R is one unit of risk: the distance from entry to stop. A loss of exactly one stop is −1R. A win twice the size of the stop is +2R. That is how we count results in our [weekly NASDAQ reviews](/reviews/).
+
+**Strategy A: 80% win rate, and it loses.** 10 trades: 8 small wins of +0.2R and 2 full losses of −1R.
+
+Profit: 8 × 0.2R = 1.6R. Loss: 2 × 1R = 2R. PF = 1.6 ÷ 2 = 0.8. Result: −0.4R.
+
+A very high win rate, and the account still goes down. This is what happens when profits are taken too early and stops are left wide.
+
+**Strategy B: 40% win rate, and it earns.** 10 trades: 4 wins of +2.5R and 6 losses of −1R.
+
+Profit: 4 × 2.5R = 10R. Loss: 6R. PF = 10 ÷ 6 = 1.67. Result: +4R.
+
+More losing trades than winning ones — and a clearly profitable sample.
+
+## The breakeven win rate
+
+For every risk/reward ratio there is a minimum win rate below which you lose money:
+
+- 1:1 targets — you need more than 50% winners
+- 1:2 targets — more than 33%
+- 1:3 targets — more than 25%
+
+The formula: breakeven win rate = 1 ÷ (1 + reward/risk). This is why a strategy with 1:1 targets needs a high win rate, while a strategy with 1:3 targets can live with fewer winners.
+
+## How to read the statistics of an indicator
+
+Our Pro indicators show Win Rate and Profit Factor in the statistics table. When you compare presets or settings, check:
+
+- **Both numbers together.** A 70% win rate with PF 1.1 is weaker than a 55% win rate with PF 1.6.
+- **The number of trades.** PF 3.0 on 12 trades means little. PF 1.5 on 300 trades means much more.
+- **The recent period.** Markets change. Look at how the setup worked over the last 1–3 years, not only over the whole history.
+- **Costs.** Spread and commission reduce the profit of every trade, and small targets suffer the most.
+- **The losing streaks.** Even a good PF comes with series of stops. Make sure your risk per trade survives them.
+
+## What we look for
+
+In practice we like setups with a win rate around 60% or more and a Profit Factor clearly above 1, with roughly one signal a day. A lower win rate is fine when the targets are bigger (2R and more) and the Profit Factor is higher.
+
+> Historical statistics describe past signals under specific settings, instrument and period. They don't guarantee future results.

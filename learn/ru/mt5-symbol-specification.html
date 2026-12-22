@@ -1,0 +1,75 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Где в MT5 найти спецификацию инструмента (и что из неё нужно калькулятору) | Magic Diagonals</title><meta name="description" content="Размер контракта, валюта прибыли, минимальный лот и шаг лота — где их найти в MetaTrader 5, на реальных примерах золота, NASDAQ, DAX, EURUSD и CADJPY.">
+<link rel="canonical" href="https://magicdiagonals.com/learn/ru/mt5-symbol-specification.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="Где в MT5 найти спецификацию инструмента (и что из неё нужно калькулятору) | Magic Diagonals"><meta property="og:description" content="Размер контракта, валюта прибыли, минимальный лот и шаг лота — где их найти в MetaTrader 5, на реальных примерах золота, NASDAQ, DAX, EURUSD и CADJPY."><meta property="og:url" content="https://magicdiagonals.com/learn/ru/mt5-symbol-specification.html"><meta property="og:image" content="https://magicdiagonals.com/learn/img/spec-xauusd.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1110;color:#f0f0e9;font:17px/1.7 Arial,sans-serif;--accent:#d9bc78;--muted:#a5afa9}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+header{height:72px;border-bottom:1px solid #303a34;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:16px}
+.brand{font-size:12px;letter-spacing:3px;font-weight:bold;line-height:1.4}
+.nav{display:flex;gap:22px;font-size:13px;color:#d6dbd7}
+.outline,.button{display:inline-flex;padding:11px 19px;border:1px solid #657060;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}
+.button{background:var(--accent);color:#101715;border-color:var(--accent);font-weight:bold}
+main{max-width:780px;margin:0 auto;padding:46px 22px 30px}
+.eyebrow{color:var(--accent);letter-spacing:2.3px;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+h1{font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:-1.2px;line-height:1.12;margin:0 0 14px}
+h1 em,h2 em{font-family:Georgia,serif;color:var(--accent)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.result{color:var(--accent);font-weight:bold}
+h2{font-weight:400;font-size:27px;letter-spacing:-.5px;margin:44px 0 12px;line-height:1.25}
+h3{font-size:19px;margin:0 0 8px;color:var(--accent);letter-spacing:.3px}
+p{margin:0 0 16px;color:#dfe4e0}ul{margin:0 0 18px;padding-left:22px;color:#dfe4e0}li{margin:4px 0}
+.note{font-size:13.5px;color:var(--muted);border-left:2px solid #3a463f;padding-left:12px}
+figure{margin:22px 0 26px}figure img{border-radius:14px;border:1px solid #2c3430;width:100%}
+.day{border-top:1px solid #2c3430;padding-top:30px;margin-top:34px}
+.day-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.day-grid figure{margin:4px 0 0}
+@media(max-width:760px){.day-grid{grid-template-columns:1fr}.nav{display:none}}
+.cta{margin:46px 0 10px;padding:26px;border:1px solid #2f3b35;border-radius:18px;background:#121816}
+.cta h2{margin-top:0;font-size:24px}.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.more{margin-top:40px}.more a{display:block;padding:14px 0;border-top:1px solid #2c3430}.more a:hover{color:var(--accent)}
+.card{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px solid #2c3430;align-items:center}
+.card img{border-radius:10px;border:1px solid #2c3430}.card h3{color:#f0f0e9;font-size:18px;margin:0 0 6px}
+.card p{font-size:15px;color:var(--muted);margin:0}.card:hover h3{color:var(--accent)}
+@media(max-width:520px){.card{grid-template-columns:96px 1fr;gap:14px}}
+footer{border-top:1px solid #303a34;padding:26px 5%;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer div{display:flex;gap:18px;flex-wrap:wrap}
+body{--accent:#a3c9ee}</style></head><body>
+<header><a class="brand" href="/ru">MAGIC<br>DIAGONALS</a><nav class="nav"><a href="/ru#products">Индикаторы</a><a href="/reviews/ru/">Обзоры недели</a><a href="/risk-calculator/?lang=ru">Калькулятор риска</a></nav><a class="outline" href="/ru#access">Смотреть тарифы ↓</a></header>
+<main><p class="eyebrow"><a href="./">Обучение</a> · MT5 · Риск</p>
+<h1>Где в MT5 найти спецификацию инструмента (и что из неё нужно калькулятору)</h1>
+<p class="meta"><span>josseliani · Magic Diagonals</span></p>
+<p>Чтобы правильно посчитать размер позиции, нужно знать, как ваш брокер описывает инструмент. Одно и то же «золото» или «NASDAQ» у разных брокеров может иметь разный размер контракта — и тогда один и тот же лот означает совсем другой риск.</p>
+<p>Всё это есть в одном окне MetaTrader 5 — <strong>Спецификация</strong> символа.</p>
+<h2>Как её открыть</h2>
+<ul><li>Откройте <strong>Обзор рынка</strong> (Ctrl+M).</li><li>Нажмите правой кнопкой на нужный инструмент.</li><li>Выберите <strong>Спецификация</strong>.</li></ul>
+<p>В окне видно всё об инструменте: размер контракта, валюты, минимальный лот, свопы, комиссию и торговые часы. На скриншотах ниже терминал на английском — названия полей указаны в скобках.</p>
+<h2>Четыре поля, которые нужны калькулятору</h2>
+<ul><li><strong>Размер контракта (Contract size)</strong> — сколько единиц в одном лоте. Это самое важное поле.</li><li><strong>Валюта прибыли (Profit currency)</strong> — в какой валюте считается прибыль и убыток.</li><li><strong>Минимальный объём (Minimal volume)</strong> — самый маленький лот, который можно открыть.</li><li><strong>Шаг объёма (Volume step)</strong> — с каким шагом можно менять лот (0.01 значит 0.01, 0.02, 0.03…).</li></ul>
+<p>Полезно ещё поле <strong>Digits</strong> — сколько знаков после запятой в цене, чтобы правильно ввести вход и стоп.</p>
+<h2>Золото (XAUUSD)</h2>
+<figure><a href="/learn/img/spec-xauusd.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-xauusd.jpg" alt="Chart screenshot"></a></figure>
+<p>Размер контракта <strong>100 XAU</strong> (100 унций), валюта прибыли <strong>USD</strong>. Движение цены золота на $1 меняет результат 1 лота на $100. Минимальный лот 0.01, шаг 0.01. В калькуляторе: контракт 100, курс перевода 1.</p>
+<h2>NASDAQ 100 (US Tech 100 CFD)</h2>
+<figure><a href="/learn/img/spec-ustech.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-ustech.jpg" alt="Chart screenshot"></a></figure>
+<p>Размер контракта <strong>1</strong>, валюта прибыли <strong>USD</strong>. Один пункт индекса = $1 на лот. В калькуляторе: контракт 1, курс 1.</p>
+<p>Обратите внимание: здесь брокер показывает Tick size 0.0 и Tick value 0. У некоторых CFD так бывает. Нашему калькулятору эти поля не нужны — он считает по размеру контракта.</p>
+<h2>DAX 40 (DE 40 CFD)</h2>
+<figure><a href="/learn/img/spec-de40.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-de40.jpg" alt="Chart screenshot"></a></figure>
+<p>Размер контракта <strong>1</strong>, но валюта прибыли <strong>EUR</strong>. Один пункт = €1 на лот, а не $1. Если счёт в долларах, калькулятору нужен курс перевода: текущий курс EURUSD (например, 1.10 значит €1 = $1.10).</p>
+<h2>EURUSD</h2>
+<figure><a href="/learn/img/spec-eurusd.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-eurusd.jpg" alt="Chart screenshot"></a></figure>
+<p>Размер контракта <strong>100 000 EUR</strong>, валюта прибыли <strong>USD</strong>. Движение на 0.0001 (один пипс) = $10 на лот. В калькуляторе: контракт 100000, курс 1.</p>
+<h2>CADJPY</h2>
+<figure><a href="/learn/img/spec-cadjpy.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/learn/img/spec-cadjpy.jpg" alt="Chart screenshot"></a></figure>
+<p>Размер контракта <strong>100 000 CAD</strong>, валюта прибыли <strong>JPY</strong>. Прибыль считается в иенах, поэтому для счёта в долларах курс перевода = 1 ÷ USDJPY. При USDJPY 150 это 1 ÷ 150 ≈ 0.00667.</p>
+<h2>Почему это важно</h2>
+<p>Размер контракта отличается у разных брокеров и типов счетов. У одного брокера индекс может иметь контракт 1, у другого 10. Если ввести неправильный размер контракта, калькулятор покажет лот в десять раз больше или меньше нужного.</p>
+<p>Поэтому правило простое: прежде чем пользоваться любым калькулятором размера позиции, откройте спецификацию своего инструмента у своего брокера и проверьте размер контракта и валюту прибыли.</p>
+<p>В этом же окне можно посмотреть <strong>комиссию</strong>, <strong>свопы</strong> (и день, когда начисляется тройной своп) и <strong>торговые сессии</strong> — это полезно знать, прежде чем оставлять сделку на ночь.</p>
+<p>Дальше: <a href="risk-calculator-guide.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">как пользоваться калькулятором риска</a>.</p>
+<div class="cta"><div class="cta-row"><a class="button" href="/risk-calculator/?lang=ru">Открыть бесплатный калькулятор риска ↗</a><a class="outline" href="/reviews/ru/">Еженедельные обзоры NASDAQ →</a><a class="outline" href="https://t.me/indicatorlabJ">Telegram ↗</a></div></div>
+<div class="more"><p class="eyebrow">Все статьи</p><a href="win-rate-profit-factor.html">Win rate и профит-фактор: почему 40% прибыльных сделок могут зарабатывать, а 80% — терять</a><a href="risk-calculator-guide.html">Как пользоваться калькулятором риска: лот по риску, стопу и дневному лимиту</a></div>
+<p class="note"><a href="/learn/mt5-symbol-specification.html" style="color:var(--accent)">English version →</a></p>
+</main><footer><span>© Magic Diagonals · josseliani</span><div><a href="https://t.me/indicatorlabJ">Telegram ↗︎</a><a href="https://www.instagram.com/magicdiagonals/">Instagram ↗︎</a><a href="https://www.youtube.com/@magicdiagonals" target="_blank" rel="noopener">YouTube ↗︎</a><a href="/ru">Главная</a></div></footer>
+<script defer src="/umami-site.js"></script></body></html>

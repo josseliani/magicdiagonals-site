@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Win rate vs Profit Factor: why 40% winners can make money and 80% can lose | Magic Diagonals</title><meta name="description" content="Win rate counts how often you win. Profit Factor shows whether the wins pay for the losses. How to read both together, with simple examples in R.">
+<link rel="canonical" href="https://magicdiagonals.com/learn/win-rate-profit-factor.html"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article"><meta property="og:title" content="Win rate vs Profit Factor: why 40% winners can make money and 80% can lose | Magic Diagonals"><meta property="og:description" content="Win rate counts how often you win. Profit Factor shows whether the wins pay for the losses. How to read both together, with simple examples in R."><meta property="og:url" content="https://magicdiagonals.com/learn/win-rate-profit-factor.html"><meta property="og:image" content="https://magicdiagonals.com/learn/img/spec-xauusd.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1110;color:#f0f0e9;font:17px/1.7 Arial,sans-serif;--accent:#d9bc78;--muted:#a5afa9}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+header{height:72px;border-bottom:1px solid #303a34;display:flex;align-items:center;justify-content:space-between;padding:0 5%;gap:16px}
+.brand{font-size:12px;letter-spacing:3px;font-weight:bold;line-height:1.4}
+.nav{display:flex;gap:22px;font-size:13px;color:#d6dbd7}
+.outline,.button{display:inline-flex;padding:11px 19px;border:1px solid #657060;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}
+.button{background:var(--accent);color:#101715;border-color:var(--accent);font-weight:bold}
+main{max-width:780px;margin:0 auto;padding:46px 22px 30px}
+.eyebrow{color:var(--accent);letter-spacing:2.3px;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+h1{font-weight:400;font-size:clamp(30px,5vw,46px);letter-spacing:-1.2px;line-height:1.12;margin:0 0 14px}
+h1 em,h2 em{font-family:Georgia,serif;color:var(--accent)}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.result{color:var(--accent);font-weight:bold}
+h2{font-weight:400;font-size:27px;letter-spacing:-.5px;margin:44px 0 12px;line-height:1.25}
+h3{font-size:19px;margin:0 0 8px;color:var(--accent);letter-spacing:.3px}
+p{margin:0 0 16px;color:#dfe4e0}ul{margin:0 0 18px;padding-left:22px;color:#dfe4e0}li{margin:4px 0}
+.note{font-size:13.5px;color:var(--muted);border-left:2px solid #3a463f;padding-left:12px}
+figure{margin:22px 0 26px}figure img{border-radius:14px;border:1px solid #2c3430;width:100%}
+.day{border-top:1px solid #2c3430;padding-top:30px;margin-top:34px}
+.day-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.day-grid figure{margin:4px 0 0}
+@media(max-width:760px){.day-grid{grid-template-columns:1fr}.nav{display:none}}
+.cta{margin:46px 0 10px;padding:26px;border:1px solid #2f3b35;border-radius:18px;background:#121816}
+.cta h2{margin-top:0;font-size:24px}.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.more{margin-top:40px}.more a{display:block;padding:14px 0;border-top:1px solid #2c3430}.more a:hover{color:var(--accent)}
+.card{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-top:1px solid #2c3430;align-items:center}
+.card img{border-radius:10px;border:1px solid #2c3430}.card h3{color:#f0f0e9;font-size:18px;margin:0 0 6px}
+.card p{font-size:15px;color:var(--muted);margin:0}.card:hover h3{color:var(--accent)}
+@media(max-width:520px){.card{grid-template-columns:96px 1fr;gap:14px}}
+footer{border-top:1px solid #303a34;padding:26px 5%;display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;font-size:13px;color:var(--muted)}
+footer div{display:flex;gap:18px;flex-wrap:wrap}
+</style></head><body>
+<header><a class="brand" href="/">MAGIC<br>DIAGONALS</a><nav class="nav"><a href="/#products">Indicators</a><a href="/reviews/">Weekly reviews</a><a href="/risk-calculator/?lang=en">Risk calculator</a></nav><a class="outline" href="/#access">See plans ↓</a></header>
+<main><p class="eyebrow"><a href="./">Education</a> · Statistics</p>
+<h1>Win rate vs Profit Factor: why 40% winners can make money and 80% can lose</h1>
+<p class="meta"><span>josseliani · Magic Diagonals</span></p>
+<p>Most traders look at one number first: the win rate. &quot;This strategy wins 75% of the time&quot; sounds convincing. But the win rate alone says nothing about whether the strategy makes money.</p>
+<p>To judge a strategy, an indicator preset or your own trading, you need two numbers together: <strong>win rate</strong> and <strong>Profit Factor</strong>.</p>
+<h2>Win rate: how often you win</h2>
+<p>Win rate is the share of winning trades. 6 winners out of 10 trades = 60% win rate.</p>
+<p>It tells you how often you are right. It does not tell you how much you earn when you are right, or how much you lose when you are wrong.</p>
+<h2>Profit Factor: do the wins pay for the losses?</h2>
+<p><strong>Profit Factor = total profit of winning trades ÷ total loss of losing trades</strong></p>
+<ul><li>PF above 1 — the sample is profitable.</li><li>PF = 1 — breakeven.</li><li>PF below 1 — the losses are bigger than the profits.</li></ul>
+<h2>Two examples in R</h2>
+<p>R is one unit of risk: the distance from entry to stop. A loss of exactly one stop is −1R. A win twice the size of the stop is +2R. That is how we count results in our <a href="/reviews/" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">weekly NASDAQ reviews</a>.</p>
+<p><strong>Strategy A: 80% win rate, and it loses.</strong> 10 trades: 8 small wins of +0.2R and 2 full losses of −1R.</p>
+<p>Profit: 8 × 0.2R = 1.6R. Loss: 2 × 1R = 2R. PF = 1.6 ÷ 2 = 0.8. Result: −0.4R.</p>
+<p>A very high win rate, and the account still goes down. This is what happens when profits are taken too early and stops are left wide.</p>
+<p><strong>Strategy B: 40% win rate, and it earns.</strong> 10 trades: 4 wins of +2.5R and 6 losses of −1R.</p>
+<p>Profit: 4 × 2.5R = 10R. Loss: 6R. PF = 10 ÷ 6 = 1.67. Result: +4R.</p>
+<p>More losing trades than winning ones — and a clearly profitable sample.</p>
+<h2>The breakeven win rate</h2>
+<p>For every risk/reward ratio there is a minimum win rate below which you lose money:</p>
+<ul><li>1:1 targets — you need more than 50% winners</li><li>1:2 targets — more than 33%</li><li>1:3 targets — more than 25%</li></ul>
+<p>The formula: breakeven win rate = 1 ÷ (1 + reward/risk). This is why a strategy with 1:1 targets needs a high win rate, while a strategy with 1:3 targets can live with fewer winners.</p>
+<h2>How to read the statistics of an indicator</h2>
+<p>Our Pro indicators show Win Rate and Profit Factor in the statistics table. When you compare presets or settings, check:</p>
+<ul><li><strong>Both numbers together.</strong> A 70% win rate with PF 1.1 is weaker than a 55% win rate with PF 1.6.</li><li><strong>The number of trades.</strong> PF 3.0 on 12 trades means little. PF 1.5 on 300 trades means much more.</li><li><strong>The recent period.</strong> Markets change. Look at how the setup worked over the last 1–3 years, not only over the whole history.</li><li><strong>Costs.</strong> Spread and commission reduce the profit of every trade, and small targets suffer the most.</li><li><strong>The losing streaks.</strong> Even a good PF comes with series of stops. Make sure your risk per trade survives them.</li></ul>
+<h2>What we look for</h2>
+<p>In practice we like setups with a win rate around 60% or more and a Profit Factor clearly above 1, with roughly one signal a day. A lower win rate is fine when the targets are bigger (2R and more) and the Profit Factor is higher.</p>
+<p class="note">Historical statistics describe past signals under specific settings, instrument and period. They don&#x27;t guarantee future results.</p>
+<div class="cta"><div class="cta-row"><a class="button" href="/risk-calculator/?lang=en">Open the free risk calculator ↗</a><a class="outline" href="/reviews/">Weekly NASDAQ reviews →</a><a class="outline" href="https://t.me/magicdiagonals">Telegram ↗</a></div></div>
+<div class="more"><p class="eyebrow">All articles</p><a href="mt5-symbol-specification.html">Where to find the symbol specification in MT5 (and what the calculator needs from it)</a><a href="risk-calculator-guide.html">How to use the risk calculator: lot size from your risk, stop and daily limit</a></div>
+<p class="note"><a href="/learn/ru/win-rate-profit-factor.html" style="color:var(--accent)">Русская версия →</a></p>
+</main><footer><span>© Magic Diagonals · josseliani</span><div><a href="https://t.me/magicdiagonals">Telegram ↗︎</a><a href="https://www.instagram.com/magicdiagonals/">Instagram ↗︎</a><a href="https://www.youtube.com/@magicdiagonals" target="_blank" rel="noopener">YouTube ↗︎</a><a href="/">Main page</a></div></footer>
+<script defer src="/umami-site.js"></script></body></html>
