@@ -71,8 +71,16 @@ Note: a profit earned today does not increase the loss budget. And if you alread
 
 So treat the lot as a planning number and keep a small safety margin, especially on fast markets and around news.
 
-## Install it on your phone
+## Install it on your phone or computer
 
-The calculator works as an app. On iPhone: open it in Safari → Share → Add to Home Screen. On Android: Chrome menu → Install app or Add to Home screen. After that, open it from the icon — it works even with a weak connection.
+The calculator works as a separate app with its own icon. After installing, open it from the icon — it works even with a weak connection.
+
+- **iPhone:** open it in Safari → Share → Add to Home Screen.
+- **Android:** Chrome menu → Install app or Add to Home screen.
+- **Computer, Edge:** the "Install app" icon on the right of the address bar. If it's not there: menu "…" → Apps → Install this site as an app.
+- **Computer, Chrome:** the install icon on the right of the address bar. If it's not there: menu ⋮ → Cast, save and share → Install page as app.
+- **Mac, Safari:** File → Add to Dock.
+
+On a computer the calculator opens in its own window, without browser tabs.
 
 [Open the risk calculator](/risk-calculator/?lang=en)
