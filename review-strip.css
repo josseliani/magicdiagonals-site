@@ -70,3 +70,10 @@ html[lang="ru"] .nav .nav-docs{color:#a3c9ee!important}
 .learn-lite span{color:var(--muted,#a2aaa6)}
 .learn-links{display:flex;flex-wrap:wrap;gap:10px}
 .learn-links a{display:inline-flex;align-items:center;padding:11px 19px;border:1px solid var(--gold,#d9bc78);font-size:14px;white-space:nowrap}.learn-links .outline{border-color:#657060}
+
+.yt-lite-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:760px){.yt-lite-grid{grid-template-columns:1fr}}
+.yt-lite-v{grid-template-columns:1fr!important;gap:14px!important}
+.yt-lite-v .yt-lite-text b{font-size:clamp(19px,1.8vw,24px)}
+.yt-lite-text .yt-new{align-self:flex-start;font-style:normal;font-size:11px;letter-spacing:.12em;font-weight:700;color:#0c1110;background:var(--gold,#d9bc78);padding:3px 8px;border-radius:999px}
+.yt-lite-v{align-items:start!important}.yt-lite-grid{align-items:start}

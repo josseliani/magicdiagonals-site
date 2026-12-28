@@ -19,3 +19,17 @@
 .yt-like:hover{border-color:var(--accent,#d9bc78)}
 .yt-hint{font-size:13px;color:#a5afa9;margin-top:6px}
 .price .yt-price-link{display:block;margin-top:12px;font-size:13.5px;color:#a3c9ee;text-decoration:underline;text-underline-offset:3px}
+
+/* two equal video cards */
+.yt-head{margin:6px 0 26px;font-size:clamp(26px,3vw,40px);line-height:1.15}
+.yt-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:820px){.yt-grid{grid-template-columns:1fr;gap:34px}}
+.yt-card{display:flex;flex-direction:column;gap:16px}
+.yt-card-text{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.yt-card-text h3{margin:0;font-size:22px;line-height:1.25}
+.yt-card-text p{margin:0;color:var(--muted,#a2aaa6)}
+.yt-card .yt-like{margin-top:6px}
+.yt-new{display:inline-block;font-style:normal;font-size:11px;letter-spacing:.12em;font-weight:700;color:#0c1110;background:var(--accent,#d9bc78);padding:3px 8px;border-radius:999px}
+.yt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:30px}
+.yt-foot .yt-sub{max-width:340px}
+.yt-foot .yt-hint{margin:0}
