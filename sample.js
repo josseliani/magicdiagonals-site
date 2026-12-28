@@ -8,27 +8,33 @@ document.querySelectorAll('.media video').forEach(v=>{
     if(source){source.src='assets/rcc-loop-v2.mp4';v.load();}
   }
 });
-const texts=ru?[
-  'Выберите пресет под свой рынок и торгуйте. ★ — в плюсе каждый или почти каждый год с 2019, ● — 7 лет из 8, ◆ — адаптивные, перепроверяются каждый месяц, ○ Active — для любого инструмента. Часы и настройки уже внутри.',
+const T0=ru?[
   'Каждый пресет показывает свою историю прямо на графике: сделки, Win Rate, Profit Factor и Net R — и как сработал бы каждый стиль управления сделкой: Classic, Quick, Balanced, Runner, Trail.',
+  'Выберите пресет под свой рынок и торгуйте. ★ — в плюсе каждый или почти каждый год с 2019, ● — 7 лет из 8, ◆ — адаптивные, перепроверяются каждый месяц, ○ Active — для любого инструмента. Часы и настройки уже внутри.',
   'Когда появляется сигнал, план сделки показывает вход, стоп и тейк — и лот под ваш риск.',
   'RCC Screener идёт вместе с RCC Pro: все рабочие пресеты на одном экране, их открытые сделки прямо сейчас и результаты за этот месяц, прошлый и 3 месяца.'
 ]:[
-  'Pick a preset for your market and trade. ★ profitable every or almost every year since 2019, ● 7 of 8 years, ◆ adaptive presets re-checked every month, ○ Active works on any instrument. Hours and settings are already inside.',
   'Every preset shows its history right on your chart: trades, Win Rate, Profit Factor and Net R — plus how each trade-management style would have done: Classic, Quick, Balanced, Runner, Trail.',
+  'Pick a preset for your market and trade. ★ profitable every or almost every year since 2019, ● 7 of 8 years, ◆ adaptive presets re-checked every month, ○ Active works on any instrument. Hours and settings are already inside.',
   'When a signal appears, the Trade Plan shows entry, stop and take profit — and the lot size for your risk.',
   'RCC Screener comes with RCC Pro: all working presets on one screen, their open trades right now and results for this month, last month and 3 months.'
 ];
-const imgs=['presets','stats','plan','screener'];
+const texts=T0, imgs=['stats',null,'plan','screener'];
+const PRESETS=[['','Custom'],['○','Active · base (any instrument)'],['◆','Gold 5m · adaptive Dec'],['★','Gold 5m · 16-19 Balanced'],['◆','DAX 5m · adaptive Dec'],['◆','NASDAQ 15m · adaptive Dec'],['◆','BTC 15m · adaptive Dec'],['◆','USDJPY 5m · adaptive Dec'],['◆','EURUSD 30m · adaptive Dec'],['◆','ETH 15m · adaptive Dec'],['★','CADJPY 4h'],['★','EURJPY 4h'],['●','EURUSD 15m · 03:00-10:30'],['●','EURAUD 30m · All day Balanced']];
 const focus=document.querySelector('.focus'),copy=document.querySelector('#step-copy');
+let plist=null;
+if(focus){plist=document.createElement('div');plist.className='preset-list';plist.hidden=true;
+  plist.innerHTML='<div class="pl-head">RCC Pro · Preset</div>'+PRESETS.map(([m,n])=>'<div class="pl-row'+(n.indexOf('16-19')>-1?' sel':'')+'"><span class="pl-m">'+m+'</span>'+n+'</div>').join('');
+  focus.append(plist);}
 if(copy)copy.textContent=texts[0];
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{
   const n=Number(b.dataset.step);
   document.querySelectorAll('[data-step]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
-  focus.querySelector('img').src='assets/rcc-tab-'+imgs[n]+'.jpg';
+  const img=focus.querySelector('img');
+  if(imgs[n]){img.hidden=false;img.src='assets/rcc-tab-'+imgs[n]+'.jpg';plist.hidden=true;}else{img.hidden=true;plist.hidden=false;}
   copy.textContent=texts[n];
 }));
-imgs.forEach(n=>{const im=new Image();im.src='assets/rcc-tab-'+n+'.jpg';});
+imgs.filter(Boolean).forEach(n=>{const im=new Image();im.src='assets/rcc-tab-'+n+'.jpg';});
 if(focus)focus.querySelector('img').addEventListener('click',e=>window.open(e.target.src,'_blank'));
 const inputs=Object.fromEntries(['balance','risk','entry','stop','contract','step'].map(k=>[k,document.getElementById(k)]));
 function calculate(){const v=Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,Number(e.value)]));const delta=Math.abs(v.entry-v.stop);let valid=Object.values(v).every(Number.isFinite)&&Object.values(inputs).every(e=>e.value.trim()!=='')&&v.balance>0&&v.risk>0&&v.risk<=100&&v.entry>0&&v.stop>0&&v.contract>0&&v.step>0&&delta>0;

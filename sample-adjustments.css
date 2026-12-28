@@ -91,3 +91,11 @@
 .steps{flex-wrap:wrap}
 @media(max-width:600px){.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.steps button{white-space:nowrap;font-size:13px;padding:10px 6px}}
 .focus.rcc4 img{cursor:zoom-in}
+
+.preset-list{width:100%;max-width:380px;margin:4px auto;border:2px solid #22c3ee;border-radius:4px;background:#131a2a;font:13px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#e6e9f0;overflow:hidden}
+.preset-list[hidden]{display:none}
+.pl-head{background:#1b2440;color:#22c3ee;padding:7px 12px;font-weight:600;font-size:12px}
+.pl-row{display:flex;gap:8px;padding:6px 12px;border-top:1px solid #222c45}
+.pl-row.sel{background:#103a3f;font-weight:600}
+.pl-m{width:14px;color:#9fb3d9;flex:none;text-align:center}
+.focus.rcc4 img[hidden]{display:none}
