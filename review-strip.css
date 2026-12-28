@@ -77,3 +77,4 @@ html[lang="ru"] .nav .nav-docs{color:#a3c9ee!important}
 .yt-lite-v .yt-lite-text b{font-size:clamp(19px,1.8vw,24px)}
 .yt-lite-text .yt-new{align-self:flex-start;font-style:normal;font-size:11px;letter-spacing:.12em;font-weight:700;color:#0c1110;background:var(--gold,#d9bc78);padding:3px 8px;border-radius:999px}
 .yt-lite-v{align-items:start!important}.yt-lite-grid{align-items:start}
+.yt-lite-v{position:relative}.yt-lite-v .yt-new{position:absolute;top:12px;left:12px;z-index:3}
