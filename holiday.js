@@ -53,8 +53,8 @@
     };
     const mk = (anyY) => ({
       x: Math.random() * (w || innerWidth), y: anyY ? Math.random() * (h || innerHeight) : -6,
-      r: 0.8 + Math.random() * 2.2, s: 0.25 + Math.random() * 0.7, d: Math.random() * Math.PI * 2,
-      a: 0.35 + Math.random() * 0.5
+      r: 0.8 + Math.random() * 2.6, s: 0.25 + Math.random() * 0.7, d: Math.random() * Math.PI * 2,
+      a: 0.35 + Math.random() * 0.5, rot: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 0.02
     });
     resize(); addEventListener('resize', resize);
     let last = performance.now(), running = true;
@@ -66,8 +66,24 @@
         f.d += 0.01 * k; f.y += f.s * k; f.x += Math.sin(f.d) * 0.35 * k;
         if (f.y > h + 6) Object.assign(f, mk(false));
         if (f.x > w + 6) f.x = -6; else if (f.x < -6) f.x = w + 6;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255,255,255,${f.a})`; ctx.fill();
+        f.rot += f.spin * k;
+        if (f.r < 1.7) {
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${f.a})`; ctx.fill();
+        } else {
+          const L = f.r * 2.4, b = L * 0.45;
+          ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+          ctx.strokeStyle = `rgba(255,255,255,${f.a})`; ctx.lineWidth = 0.9; ctx.lineCap = 'round';
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = i * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a);
+            ctx.moveTo(0, 0); ctx.lineTo(ca * L, sa * L);
+            const bx = ca * L * 0.55, by = sa * L * 0.55;
+            ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a + 0.7) * b, by + Math.sin(a + 0.7) * b);
+            ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a - 0.7) * b, by + Math.sin(a - 0.7) * b);
+          }
+          ctx.stroke(); ctx.restore();
+        }
       }
       requestAnimationFrame(tick);
     };
