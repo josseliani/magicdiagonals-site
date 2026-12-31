@@ -3,8 +3,8 @@ slug: nasdaq-2026-12-21-30
 dates: December 21–30, 2026
 date: 2026-12-31
 result: +4.9R
-tv: https://www.tradingview.com/u/josseliani/#published-charts
-cover: https://s3.tradingview.com/snapshots/a/AMKlyw2W.png
+tv: https://www.tradingview.com/chart/NAS100USD/Xh7tSgiR-NASDAQ-Pre-Market-Range-Sweep-Indicator-final-review-of-2026/
+cover: img/nasdaq-2026-year-result.jpg
 summary: The last trading days of December (+4.9R) and the whole picture since September: 15 reviewed weeks, all positive, +100.7R in total.
 ---
 This is the last review of the year. First, the last trading days of December. Then the whole picture: every weekly review since the very first one in September.
