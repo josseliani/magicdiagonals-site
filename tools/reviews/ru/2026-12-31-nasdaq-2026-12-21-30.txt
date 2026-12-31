@@ -4,7 +4,7 @@ dates: 21–30 декабря 2026
 date: 2026-12-31
 result: +4.9R
 tv: https://www.tradingview.com/chart/NAS100USD/Xh7tSgiR-NASDAQ-Pre-Market-Range-Sweep-Indicator-final-review-of-2026/
-cover: img/nasdaq-2026-year-result.jpg
+cover: img/nasdaq-2026-year-result-ru.jpg
 summary: Последние торговые дни декабря (+4.9R) и вся картина с сентября: 15 разобранных недель, все в плюсе, всего +100.7R.
 ---
 Это последний обзор года. Сначала последние торговые дни декабря. Затем вся картина: каждый недельный обзор с самого первого, сентябрьского.
