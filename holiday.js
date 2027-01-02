@@ -8,7 +8,12 @@
   const accent = ru ? '163,201,238' : '217,188,120';
 
   // ---- greeting pill (dismissible) ----
-  const MSG = {
+  const NEWYEAR = Date.now() >= Date.UTC(2026, 11, 31, 22, 0, 0); // 1 Jan 2027 00:00 Cyprus
+  const MSG = NEWYEAR ? {
+    en: 'Happy New Year 2027!', ru: 'С Новым 2027 годом!',
+    de: 'Frohes neues Jahr 2027!', es: '¡Feliz Año Nuevo 2027!',
+    ja: 'あけましておめでとうございます 2027', zh: '2027 新年快乐！'
+  } : {
     en: 'Merry Christmas & Happy New Year', ru: 'С наступающим Новым годом!',
     de: 'Frohe Weihnachten & ein gutes neues Jahr', es: 'Feliz Navidad y Próspero Año Nuevo',
     ja: 'メリークリスマス & よいお年を', zh: '圣诞快乐，新年快乐'
